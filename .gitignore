@@ -1,0 +1,16 @@
+# ModelSim build & transient files
+work/
+project/work/
+transcript
+modelsim.ini
+project/modelsim.ini
+
+# Quartus build outputs
+project/output_files/
+project/db/
+project/incremental_db/
+project/simulation/
+
+# Python cache
+__pycache__/
+*.pyc

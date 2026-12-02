@@ -1,0 +1,66 @@
+TEST_PLAN=v3.0 MEM_DEPTH=64 SCOPE=all SELFTEST=none
+Counters below count compared steps; an ID bin is VERIFIED only when its entire ID passes.
+RTL code coverage is not measured. This is functional coverage of the declared plan.
+INSTRUCTION ADD attempted=27 step_verified=27
+INSTRUCTION SUB attempted=27 step_verified=27
+INSTRUCTION AND attempted=15 step_verified=15
+INSTRUCTION ORR attempted=15 step_verified=15
+INSTRUCTION LDR attempted=13 step_verified=13
+INSTRUCTION STR attempted=14 step_verified=14
+INSTRUCTION BEQ attempted=13 step_verified=13
+INSTRUCTION_TYPES=7/7
+BRANCH taken=7 not_taken=6 forward=4 backward=3
+MEMORY address=0x000 word=0 loads=2 stores=2
+MEMORY address=0x004 word=1 loads=1 stores=2
+MEMORY address=0x008 word=2 loads=2 stores=2
+MEMORY address=0x01c word=7 loads=1 stores=1
+MEMORY address=0x020 word=8 loads=1 stores=1
+MEMORY address=0x024 word=9 loads=1 stores=1
+MEMORY address=0x030 word=12 loads=1 stores=0
+MEMORY address=0x034 word=13 loads=1 stores=0
+MEMORY address=0x038 word=14 loads=1 stores=0
+MEMORY address=0x040 word=16 loads=0 stores=1
+MEMORY address=0x044 word=17 loads=0 stores=1
+MEMORY address=0x048 word=18 loads=0 stores=1
+MEMORY address=0x060 word=24 loads=1 stores=1
+MEMORY address=0x0fc word=63 loads=1 stores=1
+MEMORY unique_addresses=14 overwrite=3 read_after_write=10 zero_load=1 pattern_load=12
+OPERAND zero=18 equal=18 unequal=66 negative=15 positive=74 all_ones=5 alternating=7
+ARITHMETIC carry=1 borrow=6 overflow=4
+LOGIC ANDS_CV_MASK=9 ANDS_NZ_MASK=7 ORRS_CV_MASK=9 ORRS_NZ_MASK=7
+LOGIC_MASK_KEY CV bit0=00 bit3=11; NZ bit0=positive bit1=zero bit2=negative
+RESET startup_verified=6 mid_run_verified=1
+ID ARITH_01 VERIFIED bins=add.zero, flags.hold
+ID ARITH_02 VERIFIED bins=sub.equal, flags.zero
+ID ARITH_03 VERIFIED bins=add.mixed_sign, flags.hold
+ID ARITH_04 VERIFIED bins=sub.negative, flags.hold
+ID ARITH_05 VERIFIED bins=add.overflow
+ID ARITH_06 VERIFIED bins=add.carry
+ID ARITH_07 VERIFIED bins=sub.borrow
+ID ARITH_08 VERIFIED bins=sub.overflow, sub.no_borrow
+ID LOGIC_01 VERIFIED bins=logic.zero
+ID LOGIC_02 VERIFIED bins=logic.ones
+ID LOGIC_03 VERIFIED bins=logic.alternating
+ID LOGIC_04 VERIFIED bins=logic.single_bit
+ID LOGIC_05 VERIFIED bins=logic.immediate
+ID LOGIC_06 VERIFIED bins=logic.alias, flags.hold
+ID LOGIC_07 VERIFIED bins=logic.ands_nz, logic.ands_cv11, logic.ands_cv00
+ID LOGIC_08 VERIFIED bins=logic.orrs_nz, logic.orrs_cv11, logic.orrs_cv00
+ID MEM_01 VERIFIED bins=memory.zero, memory.offset_zero
+ID MEM_02 VERIFIED bins=memory.pattern, memory.offset_nonzero
+ID MEM_03 VERIFIED bins=memory.overwrite, memory.read_after_write
+ID MEM_04 VERIFIED bins=memory.base_offset
+ID MEM_05 VERIFIED bins=memory.last_word, memory.boundary_read_write
+ID MEM_06 VERIFIED bins=memory.first_word, memory.boundary_isolation
+ID BR_01 VERIFIED bins=branch.taken, branch.forward, branch.skip
+ID BR_02 VERIFIED bins=branch.not_taken
+ID BR_03 VERIFIED bins=branch.saved_flags, flags.hold
+ID BR_04 VERIFIED bins=branch.latest_flags
+ID BR_05 VERIFIED bins=branch.backward, branch.loop_exit
+ID RST_01 VERIFIED bins=reset.startup, reset.asynchronous
+ID RST_02 VERIFIED bins=reset.mid_run, reset.retention
+ID RST_03 VERIFIED bins=reset.replay, sequential.continuous
+ID INT_01 VERIFIED bins=integration.seven_types, integration.dependencies
+ID INT_02 VERIFIED bins=integration.loop, integration.seven_types
+TEST_ID_PASS=32/32 SUITE_PASS=6/6
+REGRESSION_PASS=1 FULL_PLAN_VERIFIED=1

@@ -1,0 +1,178 @@
+ARM verification: Test Plan v3.0, MEM_DEPTH=64, 32 IDs, 6 suites
+SCOPE=all SELFTEST=none
+[SUITE_BEGIN] test_add_sub instructions=8 IDs=8 MEM_DEPTH=64
+[RESET] suite=test_add_sub kind=STARTUP PC=00000000 NZCV=0000 RF/DMEM=retained time=4000
+[STEP_PASS] suite=test_add_sub id=ARITH_01 epoch=0 step=0 PC=00000000 Instr=e081b000 PCnext=00000004 NZCV=0000 time=12000
+[ID_PASS] ARITH_01 suite=test_add_sub steps=1 errors=0 PC=00000004 NZCV=0000 time=16000
+[STEP_PASS] suite=test_add_sub id=ARITH_02 epoch=0 step=1 PC=00000004 Instr=e051b002 PCnext=00000008 NZCV=0110 time=22000
+[ID_PASS] ARITH_02 suite=test_add_sub steps=1 errors=0 PC=00000008 NZCV=0110 time=26000
+[STEP_PASS] suite=test_add_sub id=ARITH_03 epoch=0 step=2 PC=00000008 Instr=e083c004 PCnext=0000000c NZCV=0110 time=32000
+[ID_PASS] ARITH_03 suite=test_add_sub steps=1 errors=0 PC=0000000c NZCV=0110 time=36000
+[STEP_PASS] suite=test_add_sub id=ARITH_04 epoch=0 step=3 PC=0000000c Instr=e049c00a PCnext=00000010 NZCV=0110 time=42000
+[ID_PASS] ARITH_04 suite=test_add_sub steps=1 errors=0 PC=00000010 NZCV=0110 time=46000
+[STEP_PASS] suite=test_add_sub id=ARITH_05 epoch=0 step=4 PC=00000010 Instr=e095d006 PCnext=00000014 NZCV=1001 time=52000
+[ID_PASS] ARITH_05 suite=test_add_sub steps=1 errors=0 PC=00000014 NZCV=1001 time=56000
+[STEP_PASS] suite=test_add_sub id=ARITH_06 epoch=0 step=5 PC=00000014 Instr=e097d006 PCnext=00000018 NZCV=0110 time=62000
+[ID_PASS] ARITH_06 suite=test_add_sub steps=1 errors=0 PC=00000018 NZCV=0110 time=66000
+[STEP_PASS] suite=test_add_sub id=ARITH_07 epoch=0 step=6 PC=00000018 Instr=e059e00a PCnext=0000001c NZCV=1000 time=72000
+[ID_PASS] ARITH_07 suite=test_add_sub steps=1 errors=0 PC=0000001c NZCV=1000 time=76000
+[STEP_PASS] suite=test_add_sub id=ARITH_08 epoch=0 step=7 PC=0000001c Instr=e058e006 PCnext=00000020 NZCV=0011 time=82000
+[ID_PASS] ARITH_08 suite=test_add_sub steps=1 errors=0 PC=00000020 NZCV=0011 time=86000
+[SUITE_PASS] test_add_sub instructions=8 errors=0
+[SUITE_BEGIN] test_logic instructions=24 IDs=8 MEM_DEPTH=64
+[RESET] suite=test_logic kind=STARTUP PC=00000000 NZCV=0000 RF/DMEM=retained time=90000
+[STEP_PASS] suite=test_logic id=LOGIC_01 epoch=0 step=0 PC=00000000 Instr=e0009000 PCnext=00000004 NZCV=0000 time=98000
+[STEP_PASS] suite=test_logic id=LOGIC_01 epoch=0 step=1 PC=00000004 Instr=e180a000 PCnext=00000008 NZCV=0000 time=108000
+[ID_PASS] LOGIC_01 suite=test_logic steps=2 errors=0 PC=00000008 NZCV=0000 time=112000
+[STEP_PASS] suite=test_logic id=LOGIC_02 epoch=0 step=2 PC=00000008 Instr=e0019001 PCnext=0000000c NZCV=0000 time=118000
+[STEP_PASS] suite=test_logic id=LOGIC_02 epoch=0 step=3 PC=0000000c Instr=e181a000 PCnext=00000010 NZCV=0000 time=128000
+[ID_PASS] LOGIC_02 suite=test_logic steps=2 errors=0 PC=00000010 NZCV=0000 time=132000
+[STEP_PASS] suite=test_logic id=LOGIC_03 epoch=0 step=4 PC=00000010 Instr=e0029003 PCnext=00000014 NZCV=0000 time=138000
+[STEP_PASS] suite=test_logic id=LOGIC_03 epoch=0 step=5 PC=00000014 Instr=e182a003 PCnext=00000018 NZCV=0000 time=148000
+[ID_PASS] LOGIC_03 suite=test_logic steps=2 errors=0 PC=00000018 NZCV=0000 time=152000
+[STEP_PASS] suite=test_logic id=LOGIC_04 epoch=0 step=6 PC=00000018 Instr=e0049000 PCnext=0000001c NZCV=0000 time=158000
+[STEP_PASS] suite=test_logic id=LOGIC_04 epoch=0 step=7 PC=0000001c Instr=e185a000 PCnext=00000020 NZCV=0000 time=168000
+[ID_PASS] LOGIC_04 suite=test_logic steps=2 errors=0 PC=00000020 NZCV=0000 time=172000
+[STEP_PASS] suite=test_logic id=LOGIC_05 epoch=0 step=8 PC=00000020 Instr=e208900f PCnext=00000024 NZCV=0000 time=178000
+[STEP_PASS] suite=test_logic id=LOGIC_05 epoch=0 step=9 PC=00000024 Instr=e380a0a5 PCnext=00000028 NZCV=0000 time=188000
+[ID_PASS] LOGIC_05 suite=test_logic steps=2 errors=0 PC=00000028 NZCV=0000 time=192000
+[STEP_PASS] suite=test_logic id=LOGIC_06 epoch=0 step=10 PC=00000028 Instr=e0088008 PCnext=0000002c NZCV=0000 time=198000
+[STEP_PASS] suite=test_logic id=LOGIC_06 epoch=0 step=11 PC=0000002c Instr=e3888000 PCnext=00000030 NZCV=0000 time=208000
+[ID_PASS] LOGIC_06 suite=test_logic steps=2 errors=0 PC=00000030 NZCV=0000 time=212000
+[STEP_PASS] suite=test_logic id=LOGIC_07 epoch=0 step=12 PC=00000030 Instr=e055e006 PCnext=00000034 NZCV=0011 time=218000
+[STEP_PASS] suite=test_logic id=LOGIC_07 epoch=0 step=13 PC=00000034 Instr=e213b055 PCnext=00000038 NZCV=0011 time=228000
+[STEP_PASS] suite=test_logic id=LOGIC_07 epoch=0 step=14 PC=00000038 Instr=e012b003 PCnext=0000003c NZCV=0111 time=238000
+[STEP_PASS] suite=test_logic id=LOGIC_07 epoch=0 step=15 PC=0000003c Instr=e056e007 PCnext=00000040 NZCV=1000 time=248000
+[STEP_PASS] suite=test_logic id=LOGIC_07 epoch=0 step=16 PC=00000040 Instr=e012b001 PCnext=00000044 NZCV=1000 time=258000
+[STEP_PASS] suite=test_logic id=LOGIC_07 epoch=0 step=17 PC=00000044 Instr=e010b001 PCnext=00000048 NZCV=0100 time=268000
+[ID_PASS] LOGIC_07 suite=test_logic steps=6 errors=0 PC=00000048 NZCV=0100 time=272000
+[STEP_PASS] suite=test_logic id=LOGIC_08 epoch=0 step=18 PC=00000048 Instr=e055e006 PCnext=0000004c NZCV=0011 time=278000
+[STEP_PASS] suite=test_logic id=LOGIC_08 epoch=0 step=19 PC=0000004c Instr=e193c000 PCnext=00000050 NZCV=0011 time=288000
+[STEP_PASS] suite=test_logic id=LOGIC_08 epoch=0 step=20 PC=00000050 Instr=e190c000 PCnext=00000054 NZCV=0111 time=298000
+[STEP_PASS] suite=test_logic id=LOGIC_08 epoch=0 step=21 PC=00000054 Instr=e056e007 PCnext=00000058 NZCV=1000 time=308000
+[STEP_PASS] suite=test_logic id=LOGIC_08 epoch=0 step=22 PC=00000058 Instr=e192c000 PCnext=0000005c NZCV=1000 time=318000
+[STEP_PASS] suite=test_logic id=LOGIC_08 epoch=0 step=23 PC=0000005c Instr=e190c000 PCnext=00000060 NZCV=0100 time=328000
+[ID_PASS] LOGIC_08 suite=test_logic steps=6 errors=0 PC=00000060 NZCV=0100 time=332000
+[SUITE_PASS] test_logic instructions=24 errors=0
+[SUITE_BEGIN] test_memory instructions=12 IDs=6 MEM_DEPTH=64
+[RESET] suite=test_memory kind=STARTUP PC=00000000 NZCV=0000 RF/DMEM=retained time=336000
+[STEP_PASS] suite=test_memory id=MEM_01 epoch=0 step=0 PC=00000000 Instr=e5807000 PCnext=00000004 NZCV=0000 time=344000
+[STEP_PASS] suite=test_memory id=MEM_01 epoch=0 step=1 PC=00000004 Instr=e5908000 PCnext=00000008 NZCV=0000 time=354000
+[ID_PASS] MEM_01 suite=test_memory steps=2 errors=0 PC=00000008 NZCV=0000 time=358000
+[STEP_PASS] suite=test_memory id=MEM_02 epoch=0 step=2 PC=00000008 Instr=e5803008 PCnext=0000000c NZCV=0000 time=364000
+[STEP_PASS] suite=test_memory id=MEM_02 epoch=0 step=3 PC=0000000c Instr=e5909008 PCnext=00000010 NZCV=0000 time=374000
+[ID_PASS] MEM_02 suite=test_memory steps=2 errors=0 PC=00000010 NZCV=0000 time=378000
+[STEP_PASS] suite=test_memory id=MEM_03 epoch=0 step=4 PC=00000010 Instr=e5804008 PCnext=00000014 NZCV=0000 time=384000
+[STEP_PASS] suite=test_memory id=MEM_03 epoch=0 step=5 PC=00000014 Instr=e590a008 PCnext=00000018 NZCV=0000 time=394000
+[ID_PASS] MEM_03 suite=test_memory steps=2 errors=0 PC=00000018 NZCV=0000 time=398000
+[STEP_PASS] suite=test_memory id=MEM_04 epoch=0 step=6 PC=00000018 Instr=e581500c PCnext=0000001c NZCV=0000 time=404000
+[STEP_PASS] suite=test_memory id=MEM_04 epoch=0 step=7 PC=0000001c Instr=e591b00c PCnext=00000020 NZCV=0000 time=414000
+[ID_PASS] MEM_04 suite=test_memory steps=2 errors=0 PC=00000020 NZCV=0000 time=418000
+[STEP_PASS] suite=test_memory id=MEM_05 epoch=0 step=8 PC=00000020 Instr=e582600c PCnext=00000024 NZCV=0000 time=424000
+[STEP_PASS] suite=test_memory id=MEM_05 epoch=0 step=9 PC=00000024 Instr=e592c00c PCnext=00000028 NZCV=0000 time=434000
+[ID_PASS] MEM_05 suite=test_memory steps=2 errors=0 PC=00000028 NZCV=0000 time=438000
+[STEP_PASS] suite=test_memory id=MEM_06 epoch=0 step=10 PC=00000028 Instr=e5803000 PCnext=0000002c NZCV=0000 time=444000
+[STEP_PASS] suite=test_memory id=MEM_06 epoch=0 step=11 PC=0000002c Instr=e590d000 PCnext=00000030 NZCV=0000 time=454000
+[ID_PASS] MEM_06 suite=test_memory steps=2 errors=0 PC=00000030 NZCV=0000 time=458000
+[SUITE_PASS] test_memory instructions=12 errors=0
+[SUITE_BEGIN] test_branch instructions=22 IDs=5 MEM_DEPTH=64
+[RESET] suite=test_branch kind=STARTUP PC=00000000 NZCV=0000 RF/DMEM=retained time=462000
+[STEP_PASS] suite=test_branch id=BR_01 epoch=0 step=0 PC=00000000 Instr=e051a001 PCnext=00000004 NZCV=0110 time=470000
+[STEP_PASS] suite=test_branch id=BR_01 epoch=0 step=1 PC=00000004 Instr=0a000001 PCnext=00000010 NZCV=0110 time=480000
+[STEP_PASS] suite=test_branch id=BR_01 epoch=0 step=2 PC=00000010 Instr=e2888001 PCnext=00000014 NZCV=0110 time=490000
+[ID_PASS] BR_01 suite=test_branch steps=3 errors=0 PC=00000014 NZCV=0110 time=494000
+[STEP_PASS] suite=test_branch id=BR_02 epoch=0 step=3 PC=00000014 Instr=e051a002 PCnext=00000018 NZCV=0010 time=500000
+[STEP_PASS] suite=test_branch id=BR_02 epoch=0 step=4 PC=00000018 Instr=0a000001 PCnext=0000001c NZCV=0010 time=510000
+[STEP_PASS] suite=test_branch id=BR_02 epoch=0 step=5 PC=0000001c Instr=e2888002 PCnext=00000020 NZCV=0010 time=520000
+[ID_PASS] BR_02 suite=test_branch steps=3 errors=0 PC=00000020 NZCV=0010 time=524000
+[STEP_PASS] suite=test_branch id=BR_03 epoch=0 step=6 PC=00000020 Instr=e051a001 PCnext=00000024 NZCV=0110 time=530000
+[STEP_PASS] suite=test_branch id=BR_03 epoch=0 step=7 PC=00000024 Instr=e0819002 PCnext=00000028 NZCV=0110 time=540000
+[STEP_PASS] suite=test_branch id=BR_03 epoch=0 step=8 PC=00000028 Instr=0a000000 PCnext=00000030 NZCV=0110 time=550000
+[STEP_PASS] suite=test_branch id=BR_03 epoch=0 step=9 PC=00000030 Instr=e2888004 PCnext=00000034 NZCV=0110 time=560000
+[ID_PASS] BR_03 suite=test_branch steps=4 errors=0 PC=00000034 NZCV=0110 time=564000
+[STEP_PASS] suite=test_branch id=BR_04 epoch=0 step=10 PC=00000034 Instr=e051a001 PCnext=00000038 NZCV=0110 time=570000
+[STEP_PASS] suite=test_branch id=BR_04 epoch=0 step=11 PC=00000038 Instr=e051a002 PCnext=0000003c NZCV=0010 time=580000
+[STEP_PASS] suite=test_branch id=BR_04 epoch=0 step=12 PC=0000003c Instr=0a000000 PCnext=00000040 NZCV=0010 time=590000
+[STEP_PASS] suite=test_branch id=BR_04 epoch=0 step=13 PC=00000040 Instr=e2888008 PCnext=00000044 NZCV=0010 time=600000
+[ID_PASS] BR_04 suite=test_branch steps=4 errors=0 PC=00000044 NZCV=0010 time=604000
+[STEP_PASS] suite=test_branch id=BR_05 epoch=0 step=14 PC=00000044 Instr=e285500a PCnext=00000048 NZCV=0010 time=610000
+[STEP_PASS] suite=test_branch id=BR_05 epoch=0 step=15 PC=00000048 Instr=e2533001 PCnext=0000004c NZCV=0110 time=620000
+[STEP_PASS] suite=test_branch id=BR_05 epoch=0 step=16 PC=0000004c Instr=0afffffc PCnext=00000044 NZCV=0110 time=630000
+[STEP_PASS] suite=test_branch id=BR_05 epoch=0 step=17 PC=00000044 Instr=e285500a PCnext=00000048 NZCV=0110 time=640000
+[STEP_PASS] suite=test_branch id=BR_05 epoch=0 step=18 PC=00000048 Instr=e2533001 PCnext=0000004c NZCV=1000 time=650000
+[STEP_PASS] suite=test_branch id=BR_05 epoch=0 step=19 PC=0000004c Instr=0afffffc PCnext=00000050 NZCV=1000 time=660000
+[STEP_PASS] suite=test_branch id=BR_05 epoch=0 step=20 PC=00000050 Instr=e2888010 PCnext=00000054 NZCV=1000 time=670000
+[STEP_PASS] suite=test_branch id=BR_05 epoch=0 step=21 PC=00000054 Instr=e2855001 PCnext=00000058 NZCV=1000 time=680000
+[ID_PASS] BR_05 suite=test_branch steps=8 errors=0 PC=00000058 NZCV=1000 time=684000
+[SUITE_PASS] test_branch instructions=22 errors=0
+[SUITE_BEGIN] test_reset instructions=8 IDs=3 MEM_DEPTH=64
+[RESET] suite=test_reset kind=STARTUP PC=00000000 NZCV=0000 RF/DMEM=retained time=688000
+[ID_PASS] RST_01 suite=test_reset steps=0 errors=0 PC=00000000 NZCV=0000 time=690000
+[STEP_PASS] suite=test_reset id=RST_02 epoch=0 step=0 PC=00000000 Instr=e2811005 PCnext=00000004 NZCV=0000 time=696000
+[STEP_PASS] suite=test_reset id=RST_02 epoch=0 step=1 PC=00000004 Instr=e5801004 PCnext=00000008 NZCV=0000 time=706000
+[STEP_PASS] suite=test_reset id=RST_02 epoch=0 step=2 PC=00000008 Instr=e0532004 PCnext=0000000c NZCV=1000 time=716000
+[RESET] suite=test_reset kind=MID_RUN PC=00000000 NZCV=0000 RF/DMEM=retained time=723000
+[ID_PASS] RST_02 suite=test_reset steps=3 errors=0 PC=00000000 NZCV=0000 time=725000
+[STEP_PASS] suite=test_reset id=RST_03 epoch=1 step=3 PC=00000000 Instr=e2811005 PCnext=00000004 NZCV=0000 time=731000
+[STEP_PASS] suite=test_reset id=RST_03 epoch=1 step=4 PC=00000004 Instr=e5801004 PCnext=00000008 NZCV=0000 time=741000
+[STEP_PASS] suite=test_reset id=RST_03 epoch=1 step=5 PC=00000008 Instr=e0532004 PCnext=0000000c NZCV=1000 time=751000
+[STEP_PASS] suite=test_reset id=RST_03 epoch=1 step=6 PC=0000000c Instr=e5905004 PCnext=00000010 NZCV=1000 time=761000
+[STEP_PASS] suite=test_reset id=RST_03 epoch=1 step=7 PC=00000010 Instr=e0856002 PCnext=00000014 NZCV=1000 time=771000
+[ID_PASS] RST_03 suite=test_reset steps=5 errors=0 PC=00000014 NZCV=1000 time=775000
+[SUITE_PASS] test_reset instructions=8 errors=0
+[SUITE_BEGIN] test_integration instructions=50 IDs=2 MEM_DEPTH=64
+[RESET] suite=test_integration kind=STARTUP PC=00000000 NZCV=0000 RF/DMEM=retained time=779000
+[STEP_PASS] suite=test_integration id=INT_01 epoch=0 step=0 PC=00000000 Instr=e0815002 PCnext=00000004 NZCV=0000 time=787000
+[STEP_PASS] suite=test_integration id=INT_01 epoch=0 step=1 PC=00000004 Instr=e0456002 PCnext=00000008 NZCV=0000 time=797000
+[STEP_PASS] suite=test_integration id=INT_01 epoch=0 step=2 PC=00000008 Instr=e0067003 PCnext=0000000c NZCV=0000 time=807000
+[STEP_PASS] suite=test_integration id=INT_01 epoch=0 step=3 PC=0000000c Instr=e1878004 PCnext=00000010 NZCV=0000 time=817000
+[STEP_PASS] suite=test_integration id=INT_01 epoch=0 step=4 PC=00000010 Instr=e5808000 PCnext=00000014 NZCV=0000 time=827000
+[STEP_PASS] suite=test_integration id=INT_01 epoch=0 step=5 PC=00000014 Instr=e5909000 PCnext=00000018 NZCV=0000 time=837000
+[STEP_PASS] suite=test_integration id=INT_01 epoch=0 step=6 PC=00000018 Instr=e058a009 PCnext=0000001c NZCV=0110 time=847000
+[STEP_PASS] suite=test_integration id=INT_01 epoch=0 step=7 PC=0000001c Instr=0a000000 PCnext=00000024 NZCV=0110 time=857000
+[STEP_PASS] suite=test_integration id=INT_01 epoch=0 step=8 PC=00000024 Instr=e289b006 PCnext=00000028 NZCV=0110 time=867000
+[STEP_PASS] suite=test_integration id=INT_01 epoch=0 step=9 PC=00000028 Instr=e05ba009 PCnext=0000002c NZCV=0010 time=877000
+[STEP_PASS] suite=test_integration id=INT_01 epoch=0 step=10 PC=0000002c Instr=0a000000 PCnext=00000030 NZCV=0010 time=887000
+[STEP_PASS] suite=test_integration id=INT_01 epoch=0 step=11 PC=00000030 Instr=e580b004 PCnext=00000034 NZCV=0010 time=897000
+[STEP_PASS] suite=test_integration id=INT_01 epoch=0 step=12 PC=00000034 Instr=e590c004 PCnext=00000038 NZCV=0010 time=907000
+[ID_PASS] INT_01 suite=test_integration steps=13 errors=0 PC=00000038 NZCV=0010 time=911000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=13 PC=00000038 Instr=e0455005 PCnext=0000003c NZCV=0010 time=917000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=14 PC=0000003c Instr=e2856003 PCnext=00000040 NZCV=0010 time=927000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=15 PC=00000040 Instr=e2801010 PCnext=00000044 NZCV=0010 time=937000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=16 PC=00000044 Instr=e5917000 PCnext=00000048 NZCV=0010 time=947000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=17 PC=00000048 Instr=e20780ff PCnext=0000004c NZCV=0010 time=957000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=18 PC=0000004c Instr=e3888010 PCnext=00000050 NZCV=0010 time=967000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=19 PC=00000050 Instr=e0855008 PCnext=00000054 NZCV=0010 time=977000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=20 PC=00000054 Instr=e5815010 PCnext=00000058 NZCV=0010 time=987000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=21 PC=00000058 Instr=e2811004 PCnext=0000005c NZCV=0010 time=997000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=22 PC=0000005c Instr=e2566001 PCnext=00000060 NZCV=0010 time=1007000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=23 PC=00000060 Instr=0a000001 PCnext=00000064 NZCV=0010 time=1017000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=24 PC=00000064 Instr=e050a000 PCnext=00000068 NZCV=0110 time=1027000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=25 PC=00000068 Instr=0afffff5 PCnext=00000044 NZCV=0110 time=1037000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=26 PC=00000044 Instr=e5917000 PCnext=00000048 NZCV=0110 time=1047000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=27 PC=00000048 Instr=e20780ff PCnext=0000004c NZCV=0110 time=1057000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=28 PC=0000004c Instr=e3888010 PCnext=00000050 NZCV=0110 time=1067000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=29 PC=00000050 Instr=e0855008 PCnext=00000054 NZCV=0110 time=1077000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=30 PC=00000054 Instr=e5815010 PCnext=00000058 NZCV=0110 time=1087000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=31 PC=00000058 Instr=e2811004 PCnext=0000005c NZCV=0110 time=1097000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=32 PC=0000005c Instr=e2566001 PCnext=00000060 NZCV=0010 time=1107000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=33 PC=00000060 Instr=0a000001 PCnext=00000064 NZCV=0010 time=1117000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=34 PC=00000064 Instr=e050a000 PCnext=00000068 NZCV=0110 time=1127000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=35 PC=00000068 Instr=0afffff5 PCnext=00000044 NZCV=0110 time=1137000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=36 PC=00000044 Instr=e5917000 PCnext=00000048 NZCV=0110 time=1147000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=37 PC=00000048 Instr=e20780ff PCnext=0000004c NZCV=0110 time=1157000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=38 PC=0000004c Instr=e3888010 PCnext=00000050 NZCV=0110 time=1167000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=39 PC=00000050 Instr=e0855008 PCnext=00000054 NZCV=0110 time=1177000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=40 PC=00000054 Instr=e5815010 PCnext=00000058 NZCV=0110 time=1187000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=41 PC=00000058 Instr=e2811004 PCnext=0000005c NZCV=0110 time=1197000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=42 PC=0000005c Instr=e2566001 PCnext=00000060 NZCV=0110 time=1207000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=43 PC=00000060 Instr=0a000001 PCnext=0000006c NZCV=0110 time=1217000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=44 PC=0000006c Instr=e5805040 PCnext=00000070 NZCV=0110 time=1227000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=45 PC=00000070 Instr=e590d040 PCnext=00000074 NZCV=0110 time=1237000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=46 PC=00000074 Instr=e04de005 PCnext=00000078 NZCV=0110 time=1247000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=47 PC=00000078 Instr=e38dd001 PCnext=0000007c NZCV=0110 time=1257000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=48 PC=0000007c Instr=e20dd0ff PCnext=00000080 NZCV=0110 time=1267000
+[STEP_PASS] suite=test_integration id=INT_02 epoch=0 step=49 PC=00000080 Instr=e085500d PCnext=00000084 NZCV=0110 time=1277000
+[ID_PASS] INT_02 suite=test_integration steps=37 errors=0 PC=00000084 NZCV=0110 time=1281000
+[SUITE_PASS] test_integration instructions=50 errors=0
+FINAL: PASS IDs=32/32 SUITES=6/6 STEPS=124 CHECKS=18308 ERRORS=0 MEM_DEPTH=64
