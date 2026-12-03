@@ -196,7 +196,7 @@ def write_suite(root: Path, name: str, imem_dict: dict, rf: list, dmem: list,
         assert pc % 4 == 0 and 0 <= pc // 4 < DEPTH
         imem[pc // 4] = mask32(instr)
 
-    sdir = root / "tests" / name
+    sdir = root / "testbench" / "tests" / name
     write_hex_list(sdir / "imem.hex", imem)
     write_hex_list(sdir / "rf.hex", rf)
     write_hex_list(sdir / "dmem.hex", dmem)
@@ -612,7 +612,7 @@ def main():
     assert len(all_cp) == 32, f"Expected 32 checkpoints, got {len(all_cp)}"
     for cid, words in sorted(all_cp.items()):
         assert len(words) == 81
-        write_hex_list(root / "tests" / "checkpoints" / f"{ID_NAMES[cid]}.hex", words)
+        write_hex_list(root / "testbench" / "tests" / "checkpoints" / f"{ID_NAMES[cid]}.hex", words)
 
     print("Generated 6 test suites and 32 checkpoints successfully.")
 

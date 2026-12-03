@@ -4,7 +4,7 @@
 # ==============================================================================
 
 transcript on
-file mkdir results/run_all
+file mkdir testbench/results/run_all
 
 # Clean and recreate work library
 if {[file exists work]} {
@@ -23,7 +23,7 @@ vlog -sv project/top.sv
 vlog -sv +incdir+testbench testbench/tb_top.sv
 
 # Launch simulation with full visibility and waveform logging
-vsim -voptargs="+acc" -wlf results/run_all/vsim.wlf work.tb_top +SUITE=all +RESULT_DIR=results/run_all +SELFTEST=none
+vsim -voptargs="+acc" -wlf testbench/results/run_all/vsim.wlf work.tb_top +SUITE=all +RESULT_DIR=testbench/results/run_all +SELFTEST=none
 
 # Keep GUI open after $finish so waveforms remain inspectable
 onfinish stop

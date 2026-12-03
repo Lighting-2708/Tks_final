@@ -8,12 +8,12 @@ Công cụ yêu cầu: ModelSim Intel FPGA Starter Edition (10.5b hoặc 20.1)
                    top.sv, imem.sv, dmem.sv).
    - testbench/  : Môi trường kiểm chứng SystemVerilog (tb_top.sv, driver.sv,
                    monitor.sv, reference_model.sv, scoreboard.sv, coverage.sv,
-                   test_config.sv, gen_tests.py).
-   - tests/      : 6 bộ test suite (test_add_sub, test_logic, test_memory,
-                   test_branch, test_reset, test_integration) và 32 checkpoint.
+                   test_config.sv, gen_tests.py) kèm:
+                   + testbench/tests/   : 6 bộ test suite và 32 checkpoint.
+                   + testbench/results/ : Kết quả mô phỏng (simulation.log,
+                                          test_results.csv, coverage_summary.txt,
+                                          vsim.wlf).
    - run.do      : Script ModelSim biên dịch và chạy toàn bộ 6 suites (124 lệnh).
-   - results/    : Thư mục chứa kết quả sau khi chạy (simulation.log,
-                   test_results.csv, coverage_summary.txt, vsim.wlf).
 
 2. CÁCH CHẠY TOÀN BỘ MÔ PHỎNG (KHUYẾN NGHỊ)
    Cách A - Giao diện ModelSim GUI:
@@ -22,23 +22,23 @@ Công cụ yêu cầu: ModelSim Intel FPGA Starter Edition (10.5b hoặc 20.1)
      3) Trong cửa sổ Transcript, gõ:
           do run.do
      4) Khi mô phỏng hoàn tất, cửa sổ Wave tự động hiển thị toàn bộ tín hiệu và
-        log được ghi tại results/run_all/simulation.log.
+        log được ghi tại testbench/results/run_all/simulation.log.
 
    Cách B - Dòng lệnh (Batch mode / Terminal):
      vsim -c -do "do run.do; quit -f"
 
 3. KIỂM TRA KẾT QUẢ SAU KHI CHẠY
-   - results/run_all/simulation.log     : Phải kết thúc bằng:
+   - testbench/results/run_all/simulation.log     : Phải kết thúc bằng:
        FINAL: PASS IDs=32/32 SUITES=6/6 STEPS=124 CHECKS=... ERRORS=0 MEM_DEPTH=64
-   - results/run_all/test_results.csv   : 32/32 Test ID đạt trạng thái PASS.
-   - results/run_all/coverage_summary.txt: Đạt INSTRUCTION_TYPES=7/7,
+   - testbench/results/run_all/test_results.csv   : 32/32 Test ID đạt trạng thái PASS.
+   - testbench/results/run_all/coverage_summary.txt: Đạt INSTRUCTION_TYPES=7/7,
        REGRESSION_PASS=1 FULL_PLAN_VERIFIED=1.
-   - results/run_all/vsim.wlf           : File waveform có thể mở lại bằng:
-       vsim -view results/run_all/vsim.wlf
+   - testbench/results/run_all/vsim.wlf           : File waveform có thể mở lại bằng:
+       vsim -view testbench/results/run_all/vsim.wlf
 
 4. CHẠY TỪNG SUITE RIÊNG LẺ (TÙY CHỌN)
    Sau khi đã biên dịch thư viện work (chạy do run.do ít nhất 1 lần):
-     vsim -c work.tb_top +SUITE=<ten_suite> +RESULT_DIR=results/run_all +SELFTEST=none -do "run -all; quit -f"
+     vsim -c work.tb_top +SUITE=<ten_suite> +RESULT_DIR=testbench/results/run_all +SELFTEST=none -do "run -all; quit -f"
    Trong đó <ten_suite> là một trong:
      test_add_sub | test_logic | test_memory | test_branch | test_reset | test_integration
 

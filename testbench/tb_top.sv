@@ -78,7 +78,7 @@ module tb_top;
         total_steps=0; total_checks=0; total_errors=0;
         current_id=-1; suite_count=0; suite_pass_count=0; selected_id_count=0;
         injection_used=0; suite_option="all"; selftest="none";
-        result_dir="results/run_all";
+        result_dir="testbench/results/run_all";
         if ($value$plusargs("SUITE=%s", suite_option)) begin end
         if ($value$plusargs("RESULT_DIR=%s", result_dir)) begin end
         if ($value$plusargs("SELFTEST=%s", selftest)) begin end
@@ -95,7 +95,7 @@ module tb_top;
         csv_fd=$fopen({result_dir,"/test_results.csv"},"w");
         cov_fd=$fopen({result_dir,"/coverage_summary.txt"},"w");
         if (!log_fd || !csv_fd || !cov_fd)
-            $fatal(1,"Cannot create results. Run run.do first (or create results/run_all).");
+            $fatal(1,"Cannot create results. Run run.do first (or create testbench/results/run_all).");
         log_message("ARM verification: Test Plan v3.0, MEM_DEPTH=64, 32 IDs, 6 suites");
         log_message($sformatf("SCOPE=%s SELFTEST=%s",suite_option,selftest));
         check_word("CONFIG.IMEM_SIZE",$size(dut.imem.RAM),DEPTH);

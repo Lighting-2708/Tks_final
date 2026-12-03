@@ -1,0 +1,638 @@
+% !TEX program = pdflatex
+% Tài liệu LaTeX biên dịch trực tiếp bằng pdfLaTeX (mặc định trên Overleaf) hoặc XeLaTeX/LuaLaTeX
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=12mm,bottom=12mm,left=13.5mm,right=13.5mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+% Bảng màu tối giản đồng bộ với bản PDF
+\definecolor{NavyPrimary}{HTML}{0F294A}
+\definecolor{NavyDark}{HTML}{1E3A5F}
+\definecolor{BlueAccent}{HTML}{1D4ED8}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{MutedText}{HTML}{475569}
+\definecolor{LightBg}{HTML}{F8FAFC}
+\definecolor{BlueBg}{HTML}{EFF6FF}
+\definecolor{BlueBorder}{HTML}{BFDBFE}
+\definecolor{WarnBg}{HTML}{FFFBEB}
+\definecolor{WarnText}{HTML}{92400E}
+\definecolor{WarnBorder}{HTML}{FCD34D}
+\definecolor{GreenBg}{HTML}{DCFCE7}
+\definecolor{GreenLight}{HTML}{F0FDF4}
+\definecolor{GreenText}{HTML}{166534}
+\definecolor{GreenBorder}{HTML}{86EFAC}
+\definecolor{YellowBg}{HTML}{FEFCE8}
+\definecolor{YellowBorder}{HTML}{CA8A04}
+\definecolor{BorderGray}{HTML}{CBD5E1}
+\definecolor{RuleGray}{HTML}{E2E8F0}
+
+\color{SlateText}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[itemize]{leftmargin=15pt,itemsep=2pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=16pt,itemsep=2.5pt,topsep=2pt,parsep=0pt}
+
+% Macro hỗ trợ hiển thị code inline gọn đẹp (không bọc hộp để tự xuống dòng mượt trong bảng)
+\newcommand{\code}[1]{\texttt{\small\color{NavyPrimary}#1}}
+\newcommand{\badgepass}[1]{\colorbox{GreenBg}{\textbf{\scriptsize\color{GreenText}#1}}}
+\newcommand{\badgerisk}[1]{\colorbox{WarnBg}{\textbf{\scriptsize\color{WarnText}#1}}}
+
+% Banner từng Phần (PHẦN I..V)
+\newcommand{\partbanner}[1]{%
+  \vspace{6pt}%
+  \begin{tcolorbox}[
+    colback=NavyPrimary,
+    colframe=NavyPrimary,
+    coltext=white,
+    arc=3pt,
+    boxrule=0pt,
+    left=9pt,right=9pt,top=5pt,bottom=5pt,
+    before skip=4pt,after skip=6pt
+  ]
+    \textbf{\large #1}
+  \end{tcolorbox}%
+}
+
+% Tiêu đề mục con có gạch đứng bên trái
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{NavyPrimary}}
+  {\hspace{-2pt}\textcolor{NavyPrimary}{\rule[-2pt]{3pt}{11pt}}\hspace{6pt}\thesubsection.}
+  {4pt}
+  {}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+
+\begin{document}
+\pagestyle{empty}
+
+% ==================== TRANG BÌA ====================
+\begin{tcolorbox}[
+  colback=white,
+  colframe=BorderGray,
+  arc=6pt,
+  boxrule=1.2pt,
+  left=18pt,right=18pt,top=18pt,bottom=16pt,
+  height=\textheight,
+  valign=top
+]
+  \begin{center}
+    {\bfseries\color{NavyPrimary}\normalsize ĐẠI HỌC QUỐC GIA HÀ NỘI $\cdot$ TRƯỜNG ĐẠI HỌC CÔNG NGHỆ}\\[3pt]
+    {\small\color{MutedText} Học phần: Thiết kế số và Vi xử lý (ELT3290\_64)}\\[8pt]
+    \textcolor{NavyPrimary}{\rule{\linewidth}{1.6pt}}
+
+    \vspace{38pt}
+    \tcbox[
+      colback=BlueBg,colframe=BlueBorder,coltext=NavyPrimary,
+      arc=10pt,boxrule=0.8pt,left=12pt,right=12pt,top=4pt,bottom=4pt
+    ]{\textbf{\footnotesize BÁO CÁO CÁ NHÂN $\cdot$ PHÂN TÍCH \& KIỂM CHỨNG HỆ THỐNG}}
+
+    \vspace{14pt}
+    {\fontsize{21}{27}\selectfont\bfseries\color{NavyPrimary}
+      KIẾN TRÚC VÀ KIỂM CHỨNG\\
+      BỘ XỬ LÝ ARM SINGLE-CYCLE 32-BIT\par}
+  \end{center}
+
+  \vspace{28pt}
+  \renewcommand{\arraystretch}{1.55}
+  \begin{tabularx}{\linewidth}{>{\columncolor{LightBg}\bfseries\color{NavyPrimary}}p{4.8cm} X}
+    \arrayrulecolor{RuleGray}\hline
+    Sinh viên thực hiện & \textbf{Nguyễn Hữu Quang} --- MSV: \code{24020620} \\ \hline
+    Giảng viên hướng dẫn & TS. Vũ Quốc Tuấn \\ \hline
+    Đối tượng nghiên cứu (DUT) & CPU ARM Single-Cycle 32-bit chuẩn giáo trình Chương 7 (\code{project/single\_cycle\_arm\_ch7.sv}, \code{top.sv}, \code{imem.sv}, \code{dmem.sv}) \\ \hline
+    Môi trường kiểm chứng & Hệ thống kiểm thử 5 lớp độc lập bằng SystemVerilog (\code{testbench/}) \& Trình sinh ISA (\code{gen\_tests.py}) trên ModelSim Intel FPGA 2020.1 \\ \hline
+    Tài liệu nền tảng & \textit{Digital Design and Computer Architecture -- ARM Edition} (Sarah L. Harris \& David Money Harris), Chương 5, 6 và Chương 7 \\ \hline
+  \end{tabularx}
+
+  \par\vfill
+  \textcolor{RuleGray}{\rule{\linewidth}{0.8pt}}\\[6pt]
+  \begin{center}
+    {\footnotesize\color{MutedText} Báo cáo tổng hợp góc nhìn lý thuyết, phân tích thiết kế và đánh giá kiểm chứng cá nhân dựa trên mã nguồn và kết quả mô phỏng thực tế của dự án.}
+  \end{center}
+\end{tcolorbox}
+
+\clearpage
+\pagestyle{plain}
+\setcounter{page}{2}
+
+% ==================== PHẦN I ====================
+\partbanner{PHẦN I. CƠ SỞ LÝ THUYẾT NỀN TẢNG}
+\setcounter{section}{1}
+
+\subsection{Mối liên kết lý thuyết xuyên suốt: Chương 5 $\rightarrow$ Chương 6 $\rightarrow$ Chương 7}
+Để hiểu thực chất một bộ xử lý ARM Single-Cycle vận hành như thế nào, cần nhìn nhận thiết kế không phải dưới góc độ từng dòng mã mô tả rời rạc mà là sự tích hợp có hệ thống từ ba tầng tri thức trong giáo trình Harris \& Harris: \textbf{mạch số cơ bản} (Chương 5), \textbf{kiến trúc tập lệnh ISA} (Chương 6) và \textbf{vi kiến trúc Single-Cycle} (Chương 7).
+
+\renewcommand{\arraystretch}{1.25}
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\bfseries}p{2.5cm} X p{3.9cm} X}
+  \toprule
+  Tầng lý thuyết & Khái niệm phần cứng cốt lõi & Thành phần tương ứng trong DUT & Ý nghĩa đối với hoạt động CPU \\
+  \midrule
+  Chương 5\newline Khối số học \& tuần tự &
+  Bộ cộng/trừ bù 2 (\code{a + \textasciitilde{}b + Cin}), mạch sinh 4 cờ \code{N, Z, C, V}, thanh ghi đồng bộ \code{flopr}/\code{flopenr}, mảng thanh ghi 3 cổng và RAM/ROM. &
+  \code{alu}, \code{adder}, \code{flopr}, \code{flopenr}, \code{mux2}, \code{regfile}, \code{imem}, \code{dmem}. &
+  Cung cấp nền tảng tính toán 32-bit, cơ chế lưu trạng thái tại cạnh lên clock và khả năng đọc tổ hợp trong chu kỳ. \\
+  \arrayrulecolor{RuleGray}\midrule
+  Chương 6\newline Kiến trúc tập lệnh ARM &
+  3 định dạng mã lệnh 32-bit cố định, trường điều kiện \code{cond[31:28]}, cờ \code{S}, quy ước \code{R15 = PC + 8}, các chế độ định địa chỉ. &
+  Bộ giải mã trường bit trong \code{decoder}, logic kiểm tra điều kiện \code{condcheck}, khối \code{extend}. &
+  Thiết lập ``hợp đồng'' giữa phần mềm hợp ngữ và phần cứng: bit nào quy định toán hạng, bit nào cho phép cập nhật cờ. \\
+  \midrule
+  Chương 7\newline Vi kiến trúc Single-Cycle &
+  Kiến trúc Harvard tách rời bộ nhớ lệnh và bộ nhớ dữ liệu; hoàn tất Fetch -- Decode -- Execute -- Memory -- Writeback trong đúng 1 chu kỳ (\code{CPI = 1}). &
+  \code{top} nối \code{arm} (\code{controller} + \code{datapath}) với \code{imem} ($64\times 32$) và \code{dmem} ($64\times 32$). &
+  Loại bỏ máy trạng thái FSM nhiều chu kỳ ở Control Unit, đổi lại chu kỳ xung nhịp phải đủ dài cho lệnh chậm nhất. \\
+  \arrayrulecolor{black}\bottomrule
+\end{tabularx}
+\normalsize
+
+\subsection{Nguyên lý Single-Cycle, kiến trúc Harvard và Đường găng (Critical Path)}
+Đặc trưng tiên quyết của bộ xử lý Single-Cycle là mọi lệnh đều kết thúc trong đúng \textbf{một chu kỳ xung nhịp duy nhất} (\textit{Cycles Per Instruction}, \code{CPI = 1}). Vì trong cùng một chu kỳ đó CPU vừa phải đọc mã lệnh từ bộ nhớ, vừa có thể phải đọc/ghi dữ liệu từ RAM (với lệnh \code{LDR}/\code{STR}), hệ thống bắt buộc áp dụng \textbf{kiến trúc Harvard} --- tách biệt vật lý hai không gian nhớ là bộ nhớ lệnh (\code{imem}) và bộ nhớ dữ liệu (\code{dmem}). Nếu dùng chung một bộ nhớ (kiến trúc Von Neumann), một cổng nhớ đơn không thể phục vụ đồng thời cả tác vụ Fetch lệnh và Memory access trong 1 chu kỳ.
+
+Về mặt định thời, toàn bộ hệ thống tuân theo kỷ luật thiết kế đồng bộ kết hợp tổ hợp: suốt khoảng thời gian giữa hai cạnh lên xung nhịp, tín hiệu lan truyền thuần túy qua các khối mạch tổ hợp (\code{imem} đọc $\rightarrow$ \code{decoder} $\rightarrow$ \code{regfile} đọc / \code{extend} $\rightarrow$ \code{alu} $\rightarrow$ \code{dmem} đọc $\rightarrow$ \code{resmux}). Tại \textbf{cạnh lên xung nhịp (\code{posedge clk})} kế tiếp, toàn bộ trạng thái kiến trúc thay đổi đồng loạt: thanh ghi \code{PC} nạp \code{PCNext}, các thanh ghi cờ \code{Flags} chốt nếu \code{FlagWrite = 1}, đồng thời \code{regfile} hoặc \code{dmem} ghi dữ liệu mới nếu tín hiệu cho phép ghi tương ứng đang bật.
+
+\begin{tcolorbox}[
+  colback=LightBg,colframe=RuleGray,borderline west={3pt}{0pt}{NavyPrimary},
+  arc=3pt,boxrule=0.6pt,left=9pt,right=9pt,top=5pt,bottom=5pt,
+  before skip=4pt,after skip=5pt
+]
+  \textbf{\small\color{NavyPrimary} Đường găng (Critical Path) và giới hạn tần số xung nhịp}\\[2pt]
+  {\footnotesize Vì chu kỳ clock $T_c$ cố định cho tất cả mọi lệnh, giá trị $T_c$ tối thiểu bị chi phối bởi lệnh có chuỗi trễ truyền dẫn dài nhất là lệnh đọc bộ nhớ \textbf{\code{LDR}} (đi qua cả \code{imem} lẫn \code{dmem} trước khi quay về ghi vào tập thanh ghi):}
+  \begin{tcolorbox}[colback=white,colframe=BorderGray,arc=3pt,boxrule=0.6pt,top=3pt,bottom=3pt,left=4pt,right=4pt,before skip=3pt,after skip=3pt]
+    \centering\small\color{NavyPrimary}
+    $T_c \ge t_{\text{pcq(PC)}} + t_{\text{mem(imem)}} + t_{\text{dec}} + \max(t_{\text{mux(RA)}} + t_{\text{RFread}},\, t_{\text{ext}}) + t_{\text{mux(SrcB)}} + t_{\text{ALU}} + t_{\text{mem(dmem)}} + t_{\text{mux(Res)}} + t_{\text{RFsetup}}$
+  \end{tcolorbox}
+  {\footnotesize Do các lệnh nhanh như \code{ADD} hay \code{AND} vẫn phải chờ hết chu kỳ dài của \code{LDR}, kiến trúc Single-Cycle rất đơn giản về mặt điều khiển nhưng không tối ưu về tần số xung nhịp --- đây chính là động lực lý thuyết dẫn tới kiến trúc Multi-Cycle và Pipelined ở các chương sau.}
+\end{tcolorbox}
+
+\subsection{Khái quát tập lệnh 7 lệnh cơ bản trong chuẩn ARM 32-bit}
+\begin{minipage}[c]{0.46\linewidth}
+  Mọi lệnh ARM đều dài cố định \textbf{32 bit}, dùng chung 4 bit cao \code{Instr[31:28]} làm mã điều kiện thực thi \code{cond} (\code{1110} là \code{AL} -- luôn thực thi; \code{0000} là \code{EQ} -- thực thi khi \code{Z=1}).\\[4pt]
+  Dựa theo \code{Op = Instr[27:26]}, tập lệnh chia thành 3 nhóm định dạng chuẩn: \textbf{Data-processing} (\code{00}), \textbf{Memory} (\code{01}) và \textbf{Branch} (\code{10}), là cơ sở giải mã cho 7 lệnh kiểm chứng bên dưới.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.51\linewidth}
+  \centering
+  \fboxsep=2pt
+  \fcolorbox{RuleGray}{white}{\includegraphics[width=0.98\linewidth]{arm_instruction_formats.jpg}}\\[2pt]
+  {\footnotesize\itshape\color{MutedText} Hình 1.1: Ba định dạng mã lệnh 32-bit chuẩn ARM (Harris \& Harris).}
+\end{minipage}
+
+\vspace{2pt}
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\begin{tabularx}{\linewidth}{p{0.9cm} p{3.1cm} X p{3.6cm} p{3.8cm}}
+  \toprule
+  Lệnh & Nhận dạng mã lệnh & Ý nghĩa hoạt động & Chế độ định địa chỉ & Cập nhật cờ (khi S=1) \\
+  \midrule
+  \textbf{ADD} & \code{Op=00, cmd=0100} & \code{Rd $\leftarrow$ Rn + Src2} & Register (\code{I=0}) / Imm (\code{I=1}) & Đủ 4 cờ \code{NZCV} (\code{FlagW=11}) \\
+  \arrayrulecolor{RuleGray}\hline
+  \textbf{SUB} & \code{Op=00, cmd=0010} & \code{Rd $\leftarrow$ Rn + \textasciitilde{}Src2 + 1} & Register / Imm (\code{imm8}) & Đủ 4 cờ \code{NZCV} (\code{FlagW=11}) \\ \hline
+  \textbf{AND} & \code{Op=00, cmd=0000} & \code{Rd $\leftarrow$ Rn \& Src2} & Register / Imm (\code{imm8}) & Chỉ \code{NZ}, giữ \code{CV} (\code{10}) \\ \hline
+  \textbf{ORR} & \code{Op=00, cmd=1100} & \code{Rd $\leftarrow$ Rn | Src2} & Register / Imm (\code{imm8}) & Chỉ \code{NZ}, giữ \code{CV} (\code{10}) \\ \hline
+  \textbf{LDR} & \code{Op=01, L=1} & \code{Rd $\leftarrow$ DMEM[Rn + imm12]} & Base + Pos Offset (\code{imm12}) & Không (\code{FlagW=00}) \\ \hline
+  \textbf{STR} & \code{Op=01, L=0} & \code{DMEM[Rn + imm12] $\leftarrow$ Rd} & Base + Pos Offset (\code{imm12}) & Không (\code{FlagW=00}) \\ \hline
+  \textbf{BEQ} & \code{Op=10, cond=0000} & \code{Z=1}: \code{PC $\leftarrow$ (PC+8)+imm24<<2} & PC-Relative (so với \code{PC+8}) & Không (\code{FlagW=00}) \\
+  \arrayrulecolor{black}\bottomrule
+\end{tabularx}
+\normalsize
+
+% ==================== PHẦN II ====================
+\vspace{20pt}
+\partbanner{PHẦN II. PHÂN TÍCH THIẾT KẾ HỆ THỐNG (DATAPATH \& CONTROL UNIT)}
+\setcounter{section}{2}
+\setcounter{subsection}{0}
+
+\subsection{Phân cấp mô-đun và sơ đồ kiến trúc tổng thể}
+Hệ thống phần cứng thực tế trong thư mục \code{project/} được phân chia theo kiến trúc chuẩn Hình 7.13 giáo trình Harris \& Harris: mô-đun đỉnh \code{top.sv} kết nối lõi vi xử lý \code{arm} (trong \code{single\_cycle\_arm\_ch7.sv}) với bộ nhớ lệnh \code{imem.sv} (64 word 32-bit, chỉ đọc tổ hợp theo \code{PC[31:2]}) và bộ nhớ dữ liệu \code{dmem.sv} (64 word 32-bit, đọc tổ hợp và ghi đồng bộ tại cạnh lên xung nhịp khi \code{MemWrite = 1}). Bên trong \code{arm} gồm hai phân hệ phối hợp chặt chẽ:
+\begin{itemize}
+  \item \textbf{Khối điều khiển (\code{controller}):} Tách thành tầng tổ hợp giải mã \code{decoder} (gồm Main Decoder, ALU Decoder, PC Logic) và tầng thực thi có điều kiện \code{condlogic} (chứa hai thanh ghi cờ \code{flagreg1}, \code{flagreg0} và mạch kiểm tra \code{condcheck}).
+  \item \textbf{Đường dẫn dữ liệu (\code{datapath}):} Chứa thanh ghi \code{PC} (\code{flopr}), hai bộ cộng địa chỉ \code{PCPlus4} và \code{PCPlus8}, hai bộ chọn nguồn đọc thanh ghi \code{ra1mux}/\code{ra2mux}, tập thanh ghi \code{regfile} (15 thanh ghi \code{rf[14:0]} kết hợp cổng \code{R15 = PCPlus8}), khối mở rộng hằng số \code{extend}, bộ chọn toán hạng \code{srcbmux}, khối tính toán \code{alu} và bộ chọn kết quả \code{resmux}.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize, scale=0.88, transform shape,
+  >=Stealth,
+  blk/.style={draw=NavyPrimary, fill=white, rounded corners=3pt, line width=0.8pt, align=center},
+  memblk/.style={draw=NavyPrimary, fill=BlueBg, rounded corners=4pt, line width=0.8pt, align=center},
+  ctrlwire/.style={draw=BlueAccent, line width=0.7pt, ->},
+  datawire/.style={draw=SlateText, line width=0.8pt, ->}
+]
+  % Outer top.sv
+  \draw[rounded corners=6pt, draw=BorderGray, fill=white, line width=1pt] (0,0) rectangle (17.6,7.9);
+  \node[anchor=west, font=\sffamily\footnotesize\bfseries, text=NavyPrimary] at (0.3,7.55) {TOP.SV --- Hệ thống ARM Single-Cycle (arm + imem + dmem)};
+
+  % Controller box
+  \draw[rounded corners=5pt, draw=BlueAccent, fill=BlueBg, line width=0.9pt] (4.3,5.55) rectangle (13.0,7.25);
+  \node[font=\sffamily\scriptsize\bfseries, text=BlueAccent] at (8.65,7.0) {CONTROLLER (module controller trong single\_cycle\_arm\_ch7.sv)};
+  \node[blk, minimum width=3.7cm, minimum height=1.05cm] (dec) at (6.45,6.2) {\textbf{decoder}\\{\tiny Main Dec $\cdot$ ALU Dec}\\{\tiny PCS = ((Rd==15)\&RegW) | Branch}};
+  \node[blk, minimum width=3.8cm, minimum height=1.05cm] (cl) at (10.75,6.2) {\textbf{condlogic \& condcheck}\\{\tiny Flags[3:2] (NZ) $\cdot$ Flags[1:0] (CV)}\\{\tiny Gating: PCSrc, RegWrite, MemWrite}};
+  \draw[ctrlwire] (dec.east) -- (cl.west);
+
+  % Datapath dashed box
+  \draw[rounded corners=5pt, draw=BorderGray, fill=LightBg, dashed] (0.3,0.25) rectangle (17.3,5.2);
+  \node[anchor=west, font=\sffamily\scriptsize\bfseries, text=MutedText] at (0.5,4.95) {DATAPATH + BỘ NHỚ (imem / dmem)};
+
+  % PC MUX & PC
+  \draw[blk] (0.65,2.55) -- (1.15,2.75) -- (1.15,3.95) -- (0.65,4.15) -- cycle;
+  \node[align=center, font=\sffamily\tiny\bfseries, text=NavyPrimary] at (0.90,3.35) {PC\\MUX};
+  \node[blk, minimum width=0.95cm, minimum height=1.1cm] (pc) at (1.95,3.35) {\textbf{PC}\\{\tiny flopr}};
+  \node[blk, minimum width=1.15cm, minimum height=0.55cm] (pc4) at (1.95,2.0) {\textbf{PC + 4}};
+  \node[blk, minimum width=1.15cm, minimum height=0.55cm] (pc8) at (1.95,1.05) {\textbf{PC + 8}};
+
+  % IMEM
+  \node[memblk, minimum width=1.75cm, minimum height=1.45cm] (imem) at (3.75,3.35) {\textbf{IMEM}\\{\tiny $64 \times 32$-bit}\\{\tiny RAM[PC[31:2]]}\\{\tiny\color{BlueAccent} Đọc tổ hợp}};
+
+  % RA1 / RA2
+  \draw[blk] (5.35,3.70) -- (5.75,3.82) -- (5.75,4.52) -- (5.35,4.64) -- cycle;
+  \node[font=\sffamily\tiny\bfseries, text=NavyPrimary] at (5.55,4.17) {RA1};
+  \draw[blk] (5.35,2.60) -- (5.75,2.72) -- (5.75,3.42) -- (5.35,3.54) -- cycle;
+  \node[font=\sffamily\tiny\bfseries, text=NavyPrimary] at (5.55,3.07) {RA2};
+
+  % Register File
+  \node[blk, minimum width=2.55cm, minimum height=2.5cm] (rf) at (7.55,3.25) {};
+  \node[font=\sffamily\scriptsize\bfseries, text=NavyPrimary] at (7.55,4.22) {Register File};
+  \node[font=\sffamily\tiny, text=MutedText] at (7.55,3.95) {rf[14:0] + R15=PC+8};
+  \node[anchor=west, font=\sffamily\tiny] at (6.35,3.62) {A1};
+  \node[anchor=west, font=\sffamily\tiny] at (6.35,3.05) {A2};
+  \node[anchor=west, font=\sffamily\tiny] at (6.35,2.55) {A3 / WD3};
+  \node[anchor=west, font=\sffamily\tiny] at (6.35,2.15) {R15};
+  \node[anchor=east, font=\sffamily\tiny\bfseries, text=NavyPrimary] at (8.75,3.62) {RD1};
+  \node[anchor=east, font=\sffamily\tiny\bfseries, text=NavyPrimary] at (8.75,2.72) {RD2};
+
+  % Extend
+  \node[blk, minimum width=2.55cm, minimum height=0.75cm] (ext) at (7.55,1.2) {\textbf{Extend (ext)}\\{\tiny imm8 / imm12 / imm24<<2}};
+
+  % SrcB Mux
+  \draw[blk] (9.50,2.15) -- (9.90,2.30) -- (9.90,3.20) -- (9.50,3.35) -- cycle;
+  \node[font=\sffamily\tiny\bfseries, text=NavyPrimary] at (9.70,2.75) {SrcB};
+
+  % ALU
+  \draw[draw=NavyPrimary, fill=BlueBg, line width=0.8pt] (10.50,2.10) -- (11.65,2.45) -- (11.65,3.70) -- (10.50,4.05) -- (10.50,3.30) -- (10.82,3.08) -- (10.50,2.85) -- cycle;
+  \node[align=center, font=\sffamily\tiny\bfseries, text=NavyPrimary] at (11.15,3.08) {ALU\\ADD/SUB\\AND/ORR};
+
+  % DMEM
+  \node[memblk, minimum width=2.15cm, minimum height=1.85cm] (dmem) at (14.0,2.95) {\textbf{DMEM}\\{\tiny $64 \times 32$-bit RAM}\\{\tiny Ghi đồng bộ (clk)}\\{\tiny\color{BlueAccent} Đọc tổ hợp}};
+  \node[anchor=west, font=\sffamily\tiny, text=MutedText] at (12.98,3.45) {A};
+  \node[anchor=west, font=\sffamily\tiny, text=MutedText] at (12.98,2.35) {WD};
+  \node[anchor=east, font=\sffamily\tiny, text=MutedText] at (15.02,3.08) {RD};
+
+  % Res Mux
+  \draw[blk] (15.85,2.50) -- (16.35,2.70) -- (16.35,4.00) -- (15.85,4.20) -- cycle;
+  \node[font=\sffamily\tiny\bfseries, text=NavyPrimary] at (16.10,3.35) {Res};
+
+  % Data wires
+  \draw[datawire] (1.15,3.35) -- (pc.west);
+  \draw[datawire] (pc.east) -- (imem.west);
+  \draw[datawire] (2.60,3.35) |- (pc4.east);
+  \draw[datawire] (pc4.south) -- (pc8.north);
+  \draw[datawire] (pc4.west) -- (0.45,2.0) -- (0.45,3.65) -- (0.65,3.65);
+  \draw[datawire] (pc8.east) -- (6.0,1.05) |- (6.28,2.15);
+
+  % Instr fanout
+  \draw[SlateText, line width=0.8pt] (imem.east) -- (4.95,3.35);
+  \draw[ctrlwire] (4.95,3.35) |- (dec.west);
+  \draw[datawire] (4.95,3.35) |- (5.35,4.17);
+  \draw[datawire] (4.95,3.35) |- (5.35,3.07);
+  \draw[datawire] (4.95,3.07) |- (ext.west);
+
+  \draw[datawire] (5.75,4.17) -- (6.28,4.17);
+  \draw[datawire] (5.75,3.07) -- (6.28,3.07);
+
+  % RF -> ALU / SrcB / DMEM
+  \draw[datawire] (8.82,3.62) -- (10.50,3.62) node[midway, above, font=\sffamily\tiny]{SrcA};
+  \draw[datawire] (8.82,2.72) -- (9.50,2.72);
+  \draw[datawire] (9.15,2.72) -- (9.15,1.82) -| (12.6,2.35) -- (12.92,2.35);
+  \node[font=\sffamily\tiny] at (10.9,1.65) {WriteData (RD2)};
+
+  \draw[datawire] (ext.east) -| (9.32,2.45) -- (9.50,2.45);
+  \draw[datawire] (9.90,2.75) -- (10.50,2.75);
+
+  % ALU -> DMEM & Res
+  \draw[SlateText, line width=0.8pt] (11.65,3.08) -- (12.25,3.08);
+  \draw[datawire] (12.25,3.08) |- (12.92,3.45);
+  \draw[datawire] (12.25,3.08) |- (12.25,4.35) -| (15.5,3.70) -- (15.85,3.70);
+  \node[font=\sffamily\tiny] at (13.9,4.52) {ALUResult (DataAdr)};
+  \draw[datawire] (15.08,3.08) -- (15.85,3.08);
+
+  % Result feedback
+  \draw[datawire, NavyPrimary, line width=0.9pt] (16.35,3.35) -- (16.95,3.35) -- (16.95,0.52) -- (6.10,0.52) |- (6.28,2.55);
+  \draw[datawire, NavyPrimary, line width=0.9pt] (6.10,0.52) -- (0.45,0.52) -- (0.45,2.95) -- (0.65,2.95);
+  \node[font=\sffamily\tiny\bfseries, text=NavyPrimary] at (11.5,0.68) {Result (ghi về Register File WD3 hoặc nạp PCNext khi PCSrc=1)};
+
+  % Control lines (blue)
+  \draw[ctrlwire] (11.15,3.92) -- (11.15,5.55) node[midway, right, font=\sffamily\tiny]{ALUFlags[3:0]};
+  \draw[ctrlwire] (cl.south) -- (10.75,5.32) -| (0.90,4.15);
+  \node[font=\sffamily\tiny\bfseries, text=BlueAccent] at (2.8,5.44) {PCSrc};
+  \draw[ctrlwire] (7.55,5.55) -- (rf.north) node[midway, right, font=\sffamily\tiny]{RegWrite};
+  \draw[ctrlwire] (12.5,5.55) -| (dmem.north) node[pos=0.75, right, font=\sffamily\tiny]{MemWrite};
+  \draw[ctrlwire] (13.0,6.15) -| (16.10,4.20);
+  \node[font=\sffamily\tiny\bfseries, text=BlueAccent] at (15.1,6.32) {MemtoReg};
+\end{tikzpicture}\\[-2pt]
+{\footnotesize\itshape\color{MutedText} Hình 2.1: Sơ đồ kiến trúc CPU ARM Single-Cycle và kết nối điều khiển triển khai trong thư mục \code{project/}.}
+\end{center}
+
+\subsection{Bảng giải mã tín hiệu điều khiển \& Luồng thực thi 4 nhóm lệnh}
+Bản chất của khối \code{decoder} là một mạch logic tổ hợp thuần túy ánh xạ trực tiếp các trường bit \code{Op}, \code{Funct[5:0]} và \code{Rd} thành 10 bit điều khiển chính cùng bộ điều khiển ALU/cờ. Dưới đây là bảng chân lý chính xác theo thiết kế RTL trong \code{single\_cycle\_arm\_ch7.sv}:
+
+\renewcommand{\arraystretch}{1.15}
+\scriptsize
+\begin{tabularx}{\linewidth}{>{\bfseries}X c c c c c c c c c c c c}
+  \toprule
+  Nhóm lệnh & \code{Op} & $\text{Funct}_5$ (I) & $\text{Funct}_0$ (S/L) & \code{RegSrc} & \code{ImmSrc} & \code{ALUSrc} & \code{MemtoReg} & \code{RegW} & \code{MemW} & \code{Branch} & \code{ALUOp} & \code{ALUControl} \\
+  \midrule
+  DP Reg (ADD/SUB/AND/ORR) & \code{00} & \code{0} & \code{S} & \code{00} & \code{xx} & \code{0} & \code{0} & \code{1} & \code{0} & \code{0} & \code{1} & \code{00/01/10/11} \\
+  \arrayrulecolor{RuleGray}\hline
+  DP Imm (ADD/SUB/AND/ORR) & \code{00} & \code{1} & \code{S} & \code{x0} & \code{00} & \code{1} & \code{0} & \code{1} & \code{0} & \code{0} & \code{1} & \code{00/01/10/11} \\ \hline
+  STR (Store Word) & \code{01} & \code{x} & \code{0} & \code{10} & \code{01} & \code{1} & \code{x} & \code{0} & \code{1} & \code{0} & \code{0} & \code{00} (ADD) \\ \hline
+  LDR (Load Word) & \code{01} & \code{x} & \code{1} & \code{x0} & \code{01} & \code{1} & \code{1} & \code{1} & \code{0} & \code{0} & \code{0} & \code{00} (ADD) \\ \hline
+  BEQ (Branch if Equal) & \code{10} & \code{x} & \code{x} & \code{x1} & \code{10} & \code{1} & \code{0} & \code{0} & \code{0} & \code{1} & \code{0} & \code{00} (ADD) \\
+  \arrayrulecolor{black}\bottomrule
+\end{tabularx}
+\normalsize
+
+\vspace{4pt}
+\begin{minipage}[t]{0.49\linewidth}
+  \begin{tcolorbox}[colback=LightBg,colframe=BorderGray,arc=4pt,boxrule=0.7pt,left=8pt,right=8pt,top=6pt,bottom=6pt,equal height group=part2cards]
+    \textbf{\small\color{NavyPrimary} Luồng xử lý số học/logic \& Đọc bộ nhớ (LDR)}\\[2pt]
+    \textcolor{BorderGray}{\rule{\linewidth}{0.5pt}}
+    {\footnotesize\begin{itemize}
+      \item \textbf{Lệnh DP (ADD/SUB/AND/ORR):} \code{RA1=Rn}, \code{RA2=Rm}. Khi \code{I=1}, \code{ALUSrc=1} lấy \code{imm8} mở rộng không dấu; khi \code{I=0}, lấy \code{RD2}. \code{ALU} tính toán, đưa về \code{ResMux} (\code{MemtoReg=0}) để ghi vào \code{RF[Rd]} ở cạnh lên clock.
+      \item \textbf{Lệnh LDR:} \code{RA1=Rn}, \code{ImmSrc=01} mở rộng không dấu \code{imm12}. \code{ALU} cộng tính địa chỉ \code{Rn + imm12}; \code{dmem} đọc tổ hợp theo \code{DataAdr[31:2]} và \code{MemtoReg=1} đưa \code{ReadData} ghi vào \code{RF[Rd]}.
+    \end{itemize}}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+  \begin{tcolorbox}[colback=LightBg,colframe=BorderGray,arc=4pt,boxrule=0.7pt,left=8pt,right=8pt,top=6pt,bottom=6pt,equal height group=part2cards]
+    \textbf{\small\color{NavyPrimary} Luồng ghi bộ nhớ (STR) \& Rẽ nhánh (BEQ)}\\[2pt]
+    \textcolor{BorderGray}{\rule{\linewidth}{0.5pt}}
+    {\footnotesize\begin{itemize}
+      \item \textbf{Lệnh STR:} Điểm tinh tế là \code{RegSrc[1]=1} chuyển cổng đọc \code{RA2} sang chọn trường \code{Rd} (\code{Instr[15:12]}) để xuất dữ liệu cần lưu ra \code{WriteData}. \code{ALU} tính địa chỉ \code{Rn + imm12}; tại \code{posedge clk}, \code{MemWrite=1} ghi vào \code{dmem} (còn \code{RegWrite=0}).
+      \item \textbf{Lệnh BEQ:} \code{RegSrc[0]=1} chọn \code{R15} (\code{PC+8}) làm \code{SrcA}; \code{ImmSrc=10} mở rộng có dấu \code{imm24<<2} làm \code{SrcB}. \code{ALU} tính sẵn địa chỉ đích nhảy, còn \code{condcheck} kiểm tra cờ \code{Z}: nếu \code{Z=1} thì \code{PCSrc=1} nạp địa chỉ đích vào \code{PC}; nếu \code{Z=0} thì \code{PCSrc=0} lấy \code{PC+4}.
+    \end{itemize}}
+  \end{tcolorbox}
+\end{minipage}
+
+% ==================== PHẦN III ====================
+\vspace{20pt}
+\partbanner{PHẦN III. PHÂN TÍCH HỆ THỐNG KIỂM THỬ (VERIFICATION METHODOLOGY \& RESULTS)}
+\setcounter{section}{3}
+\setcounter{subsection}{0}
+
+\subsection{Tư duy kiểm chứng độc lập \& Kiến trúc môi trường 5 lớp}
+Thay vì mô phỏng thủ công từng module rời rạc và quan sát dạng sóng bằng mắt (vốn rất dễ bỏ sót sai lệch ở các chu kỳ chuyển tiếp hoặc lỗi lan truyền bit \code{X}), toàn bộ bộ xử lý trong \code{project/} được kiểm chứng khép kín bằng môi trường SystemVerilog 5 lớp trong \code{testbench/}. Tư duy cốt lõi là tách bạch hoàn toàn \textbf{DUT (Design Under Test)} với \textbf{mô hình tham chiếu độc lập (Golden Reference Model)} --- mọi kết quả dự đoán đều được tính lại trực tiếp từ đặc tả ISA 32-bit mà không mượn bất kỳ khối RTL nào của DUT.
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize, scale=0.88, transform shape, >=Stealth,
+  vblk/.style={rounded corners=4pt, line width=0.8pt, align=center}
+]
+  \draw[rounded corners=5pt, draw=BorderGray, fill=white] (0,0) rectangle (17.5,4.85);
+  \node[anchor=west, font=\sffamily\footnotesize\bfseries, text=NavyPrimary] at (0.3,4.52) {KIẾN TRÚC MÔI TRƯỜNG KIỂM CHỨNG ĐỘC LẬP (testbench/tb\_top.sv)};
+
+  \node[vblk, draw=MutedText, fill=LightBg, minimum width=3.45cm, minimum height=1.6cm] (gen) at (2.05,3.35) {\textbf{\color{NavyPrimary}1. Test Suites \& Generator}\\{\tiny gen\_tests.py $\rightarrow$ 6 Suites}\\{\tiny 32 Test IDs $\cdot$ 124 Bước}\\{\tiny\color{BlueAccent} + 32 Checkpoint (.hex)}};
+  \node[vblk, draw=BlueAccent, fill=BlueBg, minimum width=3.45cm, minimum height=1.65cm] (drv) at (2.05,1.25) {\textbf{\color{NavyPrimary}2. Driver (driver.sv)}\\{\tiny Tạo clk \& reset đồng bộ pha}\\{\tiny Nạp imem, rf, dmem \& schedule}\\{\tiny Test Startup \& Mid-run Reset}};
+
+  \node[vblk, draw=BlueAccent, fill=BlueBg, minimum width=3.8cm, minimum height=1.6cm] (ref) at (6.45,3.35) {\textbf{\color{NavyPrimary}3. Golden Reference Model}\\{\tiny reference\_model.sv (ISA thuần)}\\{\tiny Tự giải mã lệnh \& tính 33-bit}\\{\tiny Dự đoán PC, Flags, RF, DMEM}};
+  \node[vblk, draw=NavyPrimary, fill=white, line width=1.2pt, minimum width=3.8cm, minimum height=1.65cm] (dut) at (6.45,1.25) {\textbf{\color{NavyPrimary}DUT: top (project/*.sv)}\\{\tiny arm (controller + datapath)}\\{\tiny imem ($64\times 32$) + dmem ($64\times 32$)}\\{\tiny\textbf{\color{GreenText} Giữ nguyên 100\% RTL chuẩn}}};
+
+  \node[vblk, draw=YellowBorder, fill=YellowBg, line width=1pt, minimum width=3.9cm, minimum height=1.6cm] (sb) at (11.05,3.35) {\textbf{\color{WarnText}5. Scoreboard (scoreboard.sv)}\\{\tiny So sánh 4-state (!== bắt cả X/Z)}\\{\tiny Đối chiếu 3 chiều: DUT $\leftrightarrow$ Ref $\leftrightarrow$ Hex}\\{\tiny + Tiêm lỗi Selftest \& Watchdog}};
+  \node[vblk, draw=MutedText, fill=LightBg, minimum width=3.9cm, minimum height=1.65cm] (mon) at (11.05,1.25) {\textbf{\color{NavyPrimary}4. Monitor (monitor.sv)}\\{\tiny Pha 1 (Pre-edge): Instr, Control, ALU}\\{\tiny Pha 2 (Post-edge): PC', Flags',}\\{\tiny toàn bộ RF[0..14] \& DMEM[0..63]}};
+
+  \node[vblk, draw=GreenBorder, fill=GreenLight, line width=1pt, minimum width=3.55cm, minimum height=3.75cm] (cov) at (15.45,2.30) {};
+  \node[font=\sffamily\scriptsize\bfseries, text=GreenText] at (15.45,3.88) {Coverage \& Báo cáo};
+  \node[font=\sffamily\tiny, text=SlateText] at (15.45,3.58) {coverage.sv (chỉ đếm khi PASS)};
+  \draw[GreenBorder] (13.9,3.40) -- (17.0,3.40);
+  \node[align=left, font=\sffamily\tiny, text=GreenText] at (15.45,2.38) {$\bullet$ 7/7 Loại lệnh \& Branch T/NT\\$\bullet$ 14 Địa chỉ RAM (biên 0..63)\\$\bullet$ Carry / Borrow / Overflow\\$\bullet$ Bảo toàn CV ở ANDS / ORRS\\$\bullet$ Startup \& Mid-run Reset};
+  \node[vblk, draw=GreenBorder, fill=GreenBg, minimum width=2.9cm, minimum height=0.55cm] at (15.45,0.92) {\textbf{\scriptsize\color{GreenText}PASS: 32/32 | ERR=0}};
+
+  \draw[->, NavyPrimary, line width=0.9pt] (gen.south) -- (drv.north);
+  \draw[->, NavyPrimary, line width=0.9pt] (gen.east) -- (ref.west);
+  \draw[->, NavyPrimary, line width=0.9pt] (drv.east) -- (dut.west);
+  \draw[->, NavyPrimary, line width=0.9pt] (dut.east) -- (mon.west);
+  \draw[->, NavyPrimary, line width=0.9pt] (ref.east) -- (sb.west);
+  \draw[->, NavyPrimary, line width=0.9pt] (mon.north) -- (sb.south);
+  \draw[->, NavyPrimary, line width=0.9pt] (sb.east) -- (cov.west |- sb.east);
+  \draw[->, NavyPrimary, line width=0.9pt] (mon.east) -- (cov.west |- mon.east);
+\end{tikzpicture}\\[-2pt]
+{\footnotesize\itshape\color{MutedText} Hình 3.1: Kiến trúc kiểm chứng 5 lớp độc lập và cơ chế đối chiếu 3 chiều trong dự án.}
+\end{center}
+
+Bốn nguyên lý kỹ thuật làm nên độ tin cậy của hệ thống kiểm thử này gồm:
+\begin{enumerate}
+  \item \textbf{Giám sát 2 pha (Pre-edge \& Post-edge):} Ở mỗi chu kỳ lệnh, \code{monitor.sv} chụp toàn bộ tín hiệu mạch tổ hợp \textit{trước} cạnh lên clock (\code{Instr}, tín hiệu giải mã \code{RegWrite}/\code{MemWrite}/\code{PCSrc}, toán hạng \code{SrcA}/\code{SrcB}, \code{ALUResult}, \code{PCNext}) và chụp toàn bộ trạng thái tuần tự \textit{sau} cạnh lên clock (\code{PC} mới, 4 cờ \code{NZCV}, tất cả 15 thanh ghi \code{RF[0..14]} và 64 word \code{DMEM[0..63]}). Cách làm này vừa loại bỏ tranh chấp thời gian (\textit{race condition}), vừa phát hiện ngay lập tức nếu DUT ghi nhầm sang thanh ghi hoặc ô nhớ không liên quan.
+  \item \textbf{So sánh 4 trạng thái (\code{!==}):} Khác với phép \code{!=} thông thường (trả về kết quả không xác định khi gặp \code{X}/\code{Z} và có thể bỏ lọt lỗi trong câu lệnh \code{if}), toàn bộ Scoreboard dùng toán tử \code{!==}. Chỉ cần 1 bit \code{X} hay \code{Z} xuất hiện trên bất kỳ cổng điều khiển hay thanh ghi nào đang sử dụng, kiểm tra sẽ báo \code{FAIL} tức thì.
+  \item \textbf{Đối chiếu chéo 3 chiều với Checkpoint ngoại tuyến:} Song song với Reference Model chạy trực tuyến, công cụ \code{gen\_tests.py} còn sinh trước 32 tệp checkpoint độc lập (mỗi tệp gồm 81 word: \code{PC}, \code{NZCV}, 15 thanh ghi, 64 ô nhớ \code{DMEM}). Cuối mỗi Test ID, trạng thái thực tế của DUT phải khớp đồng thời cả Reference Model lẫn Checkpoint.
+  \item \textbf{Tự kiểm chứng chính Testbench (Negative Selftests):} Để chứng minh Scoreboard không phải là bộ kiểm tra ``lúc nào cũng báo PASS'', môi trường tích hợp sẵn 3 chế độ tiêm lỗi có chủ đích (\code{+SELFTEST=expected}, \code{+SELFTEST=x} và \code{+SELFTEST=timeout}).
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize, scale=0.88, transform shape]
+  \draw[rounded corners=4pt, draw=RuleGray, fill=white] (0,0) rectangle (17.2,3.4);
+  \node[anchor=west, font=\sffamily\footnotesize\bfseries, text=NavyPrimary] at (0.25,3.08) {Cửa sổ lấy mẫu Pre-edge \& Post-edge trong 1 chu kỳ lệnh và sự kiện Reset giữa chừng};
+
+  % clk
+  \node[anchor=west, font=\sffamily\tiny\bfseries] at (0.25,2.52) {clk};
+  \draw[NavyPrimary, line width=1pt] (1.3,2.35) -- (2.1,2.35) -- (2.1,2.75) -- (3.25,2.75) -- (3.25,2.35) -- (4.4,2.35) -- (4.4,2.75) -- (5.55,2.75) -- (5.55,2.35) -- (6.7,2.35) -- (6.7,2.75) -- (7.85,2.75) -- (7.85,2.35) -- (9.1,2.35) -- (9.1,2.75) -- (10.25,2.75) -- (10.25,2.35) -- (11.6,2.35) -- (11.6,2.75) -- (12.75,2.75) -- (12.75,2.35) -- (14.0,2.35) -- (14.0,2.75) -- (15.15,2.75) -- (15.15,2.35) -- (16.7,2.35);
+
+  \draw[dashed, MutedText] (2.1,0.2) -- (2.1,2.85);
+  \draw[dashed, MutedText] (4.4,0.2) -- (4.4,2.85);
+  \draw[dashed, BlueAccent] (6.7,0.2) -- (6.7,2.85);
+  \draw[dashed, WarnText] (11.6,0.2) -- (11.6,2.85);
+  \draw[dashed, MutedText] (14.0,0.2) -- (14.0,2.85);
+
+  \draw[rounded corners=2pt, fill=BlueBg, draw=BlueBorder] (1.35,1.82) rectangle (2.65,2.2);
+  \node[font=\sffamily\tiny\bfseries, text=BlueAccent] at (2.0,2.01) {Pre-edge};
+  \draw[rounded corners=2pt, fill=GreenLight, draw=GreenBorder] (2.9,1.82) rectangle (4.25,2.2);
+  \node[font=\sffamily\tiny\bfseries, text=GreenText] at (3.58,2.01) {Post-edge};
+
+  % Instruction boxes
+  \node[anchor=west, font=\sffamily\tiny\bfseries] at (0.25,1.35) {Lệnh};
+  \draw[fill=LightBg, draw=MutedText] (2.1,1.10) rectangle (4.4,1.60) node[pos=.5]{\tiny\textbf{\color{NavyPrimary}SUBS R1, R2, R3}};
+  \draw[fill=BlueBg, draw=BlueAccent] (4.4,1.10) rectangle (6.7,1.60) node[pos=.5]{\tiny\textbf{\color{BlueAccent}BEQ +imm (Z=1)}};
+  \draw[fill=GreenBg, draw=GreenText] (6.7,1.10) rectangle (9.1,1.60) node[pos=.5]{\tiny\textbf{\color{GreenText}Đích nhảy (Taken)}};
+  \draw[fill=LightBg, draw=BorderGray] (9.1,1.10) rectangle (11.6,1.60) node[pos=.5]{\tiny\color{MutedText}... (bỏ qua lệnh bẫy)};
+  \draw[fill=WarnBg, draw=WarnText] (11.6,1.10) rectangle (14.0,1.60) node[pos=.5]{\tiny\textbf{\color{WarnText}Mid-run Reset = 1}};
+  \draw[fill=LightBg, draw=MutedText] (14.0,1.10) rectangle (16.7,1.60) node[pos=.5]{\tiny\textbf{\color{NavyPrimary}PC=0x00, Flags=0000}};
+
+  % State boxes
+  \node[anchor=west, font=\sffamily\tiny\bfseries] at (0.25,0.62) {Trạng thái};
+  \draw[fill=white, draw=BorderGray] (2.1,0.35) rectangle (4.4,0.90) node[pos=.5]{\tiny Chốt Z=1 cuối kỳ};
+  \draw[fill=white, draw=BorderGray] (4.4,0.35) rectangle (6.7,0.90) node[pos=.5]{\tiny\color{BlueAccent}CondEx=1, PCSrc=1};
+  \draw[fill=white, draw=BorderGray] (6.7,0.35) rectangle (9.1,0.90) node[pos=.5]{\tiny\color{GreenText}PC $\leftarrow$ (PC+8)+imm24<<2};
+  \draw[fill=white, draw=BorderGray] (11.6,0.35) rectangle (14.0,0.90) node[pos=.5]{\tiny\color{WarnText}Xóa PC,Flags; giữ RF,DM};
+  \draw[fill=white, draw=BorderGray] (14.0,0.35) rectangle (16.7,0.90) node[pos=.5]{\tiny\color{NavyPrimary}Kiểm chứng RF/DM tồn tại};
+\end{tikzpicture}\\[-2pt]
+{\footnotesize\itshape\color{MutedText} Hình 3.2: Nguyên lý lấy mẫu Pre-edge/Post-edge và xác minh các sự kiện rẽ nhánh Taken, Reset giữa chừng.}
+\end{center}
+
+\subsection{Chiến lược 6 Test Suites \& Kết quả xác minh thực tế}
+Kịch bản kiểm chứng được tổ chức theo mô hình phân tầng từ đơn vị (unit/feature) đến tích hợp hệ thống gồm \textbf{6 test suites}, \textbf{32 Test IDs} và \textbf{124 bước lệnh} trên không gian bộ nhớ \code{MEM\_DEPTH = 64} word (địa chỉ byte \code{0x000--0x0FC}). Toàn bộ hồi quy chạy sạch trên \textbf{ModelSim Intel FPGA 2020.1} với \textbf{0 Errors, 0 Warnings} và \textbf{18,308} phép so sánh 4-state đạt 100\%.
+
+\renewcommand{\arraystretch}{1.2}
+\footnotesize
+\begin{tabularx}{\linewidth}{p{2.5cm} c c X p{2.1cm}}
+  \toprule
+  Test Suite & Số IDs & Số bước & Phạm vi kịch bản \& Trường hợp biên trọng tâm & Kết quả \\
+  \midrule
+  \code{test\_add\_sub} & 8 & 8 & \code{ARITH\_01..08}: Cộng với 0, trừ hai số bằng nhau (\code{Z=1}), cộng trái dấu, trừ ra âm (\code{S=0} giữ cờ), tràn dương \code{0x7FFFFFFF+1} (\code{V=1}), nhớ \code{0xFFFFFFFF+1} (\code{C=1}), mượn \code{SUBS} (\code{C=0}), và ca biên \code{0x80000000-1} (\code{V=1, C=1}). & \badgepass{PASS (0 err)} \\
+  \arrayrulecolor{RuleGray}\hline
+  \code{test\_logic} & 8 & 24 & \code{LOGIC\_01..08}: \code{AND}/\code{ORR} toàn 0, toàn 1, xen kẽ \code{0xAAAAAAAA}/\code{0x55555555}, bit đơn, immediate, aliasing \code{Rd==Rn}; xác minh \code{ANDS}/\code{ORRS} cập nhật đúng \code{NZ} ở 3 dấu nhưng \textbf{bảo toàn nguyên vẹn} \code{CV} khi đang bằng \code{11} hoặc \code{00}. & \badgepass{PASS (0 err)} \\ \hline
+  \code{test\_memory} & 6 & 12 & \code{MEM\_01..06}: \code{STR}/\code{LDR} giá trị 0, pattern bit tại nhiều offset, ghi đè (overwrite) và đọc ngay sau ghi (RAW), kiểm tra word đầu \code{0x000} (word 0) và word cuối \code{0x0FC} (word 63) kèm sentinel lân cận để chứng minh không ghi nhầm địa chỉ. & \badgepass{PASS (0 err)} \\ \hline
+  \code{test\_branch} & 5 & 22 & \code{BR\_01..05}: \code{BEQ} nhảy tiến (taken, bỏ qua lệnh sentinel bẫy), không nhảy (not-taken \code{PC+4}), rẽ nhánh theo cờ lưu giữ qua lệnh \code{S=0}, rẽ nhánh theo cờ mới ghi đè, và vòng lặp \code{BEQ} nhảy lùi nhiều lần rồi thoát vòng lặp. & \badgepass{PASS (0 err)} \\ \hline
+  \code{test\_reset} & 3 & 8 & \code{RST\_01..03}: Reset khởi động (startup), chạy 3 lệnh tới \code{PC=0x0C, Flags=1000} rồi kích hoạt reset giữa chừng (\code{mid\_run}) để kiểm tra \code{PC=0, Flags=0} trong khi \code{RF} và \code{DMEM} vẫn giữ nguyên, sau đó chạy nối tiếp lệnh từ \code{0x00}. & \badgepass{PASS (0 err)} \\ \hline
+  \code{test\_integration} & 2 & 50 & \code{INT\_01..02}: Chuỗi tích hợp đủ 7 loại lệnh có phụ thuộc dữ liệu RAW liên tiếp (13 bước) và chương trình vòng lặp duyệt mảng 3 phần tử từ \code{DMEM} kết hợp \code{LDR}, \code{AND}, \code{ORR}, \code{ADD}, \code{STR}, \code{SUBS}, \code{BEQ} (37 bước). & \badgepass{PASS (0 err)} \\ \hline
+  \rowcolor{BlueBg}\textbf{Tổng hồi quy} & \textbf{32} & \textbf{124} & \textbf{Khớp đồng thời Reference Model, 18,308 kiểm tra 4-state và toàn bộ 32 Checkpoint offline.} & \textbf{PASS 100\%} \\
+  \arrayrulecolor{black}\bottomrule
+\end{tabularx}
+\normalsize
+
+\vspace{5pt}
+\begin{minipage}[t]{0.49\linewidth}
+  \begin{tcolorbox}[colback=LightBg,colframe=BorderGray,arc=4pt,boxrule=0.7pt,left=8pt,right=8pt,top=6pt,bottom=6pt,equal height group=part3cards]
+    \textbf{\small\color{NavyPrimary} Độ bao phủ chức năng (\code{coverage\_summary.txt})}\\[2pt]
+    \textcolor{BorderGray}{\rule{\linewidth}{0.5pt}}
+    {\footnotesize\begin{itemize}
+      \item \textbf{Tập lệnh (\code{7/7}):} \code{ADD=27}, \code{SUB=27}, \code{AND=15}, \code{ORR=15}, \code{LDR=13}, \code{STR=14}, \code{BEQ=13}.
+      \item \textbf{Rẽ nhánh:} \code{taken=7}, \code{not\_taken=6}, \code{forward=4}, \code{backward=3}.
+      \item \textbf{Bộ nhớ:} \code{14} địa chỉ duy nhất (gồm \code{0x000} và \code{0x0FC}), \code{overwrite=3}, \code{RAW=10}, \code{zero\_load=1}, \code{pattern\_load=12}.
+      \item \textbf{Số học \& Cờ logic:} \code{carry=1}, \code{borrow=6}, \code{overflow=4}; \code{ANDS\_CV\_MASK=9}, \code{ORRS\_CV\_MASK=9}.
+      \item \textbf{Trạng thái tổng thể:} \code{FULL\_PLAN\_VERIFIED=1}.
+    \end{itemize}}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+  \begin{tcolorbox}[colback=LightBg,colframe=BorderGray,arc=4pt,boxrule=0.7pt,left=8pt,right=8pt,top=6pt,bottom=6pt,equal height group=part3cards]
+    \textbf{\small\color{NavyPrimary} Kết quả tự kiểm thử khả năng bắt lỗi (Negative Selftests)}\\[2pt]
+    \textcolor{BorderGray}{\rule{\linewidth}{0.5pt}}
+    {\footnotesize\begin{itemize}
+      \item \textbf{Tiêm sai dữ liệu (\code{+SELFTEST=expected}):} Bắt ngay sai lệch tại \code{PRE.ALUResult} (\code{00000014} vs \code{00000015}) --- 1 lỗi, suite báo \code{FAIL}.
+      \item \textbf{Tiêm bit không xác định (\code{+SELFTEST=x}):} Toán tử \code{!==} bắt ngay \code{PRE.PC = xxxxxxxx} --- 1 lỗi, suite báo \code{FAIL}.
+      \item \textbf{Tiêm treo mạch (\code{+SELFTEST=timeout}):} Watchdog toàn cục kích hoạt đúng ở \code{20000 ns}, đánh dấu lỗi toàn bộ 8 ID chưa hoàn tất --- 9 lỗi, suite báo \code{FAIL}.
+    \end{itemize}}
+  \end{tcolorbox}
+\end{minipage}
+
+\subsection{Phân tích trọng tâm thiết kế của từng Suite kiểm thử}
+Mỗi suite không chỉ đơn thuần ``chạy thử lệnh'' mà được thiết kế theo mục tiêu nhắm thẳng vào một cơ chế phần cứng và lớp lỗi tiềm ẩn cụ thể:
+\begin{enumerate}
+  \item \textbf{\code{test\_add\_sub} (8 IDs / 8 bước --- Số học \& Sinh cờ \code{NZCV}):} Tách riêng 8 ca kiểm tra bộ cộng 33-bit (\code{a + condinvb + ALUControl[0]}) gồm: cộng \code{0}, trừ hai số bằng nhau tạo \code{Z=1}, cộng hai số trái dấu, trừ ra số âm với \code{S=0} (xác minh giữ nguyên cờ cũ), tràn số dương \code{0x7FFFFFFF + 1} (\code{V=1, N=1}), cộng có nhớ \code{0xFFFFFFFF + 1} (\code{C=1, Z=1}), trừ có mượn \code{5 - 8} (\code{C=0, N=1}) và ca biên kinh điển \code{0x80000000 - 1} kích hoạt đồng thời \code{V=1} và không mượn \code{C=1}.
+  \item \textbf{\code{test\_logic} (8 IDs / 24 bước --- Logic bit \& Bảo toàn cờ \code{CV}):} Kiểm tra phép \code{AND}/\code{ORR} qua các mẫu bit toàn \code{0}, toàn \code{1}, xen kẽ bù nhau (\code{0xAAAAAAAA}/\code{0x55555555}), bit đơn, immediate và trường hợp nguồn trùng đích (\code{Rd==Rn}). Điểm cốt lõi của suite nằm ở \code{LOGIC\_07..08}: dùng lệnh \code{SUBS} mồi sẵn hai trạng thái \code{CV=11} và \code{CV=00}, rồi chạy \code{ANDS}/\code{ORRS} cho đủ 3 kết quả (dương, \code{0}, âm) để chứng minh \code{flagreg1} (\code{NZ}) cập nhật đúng nhưng \code{flagreg0} (\code{CV}) được bảo toàn nguyên vẹn.
+  \item \textbf{\code{test\_memory} (6 IDs / 12 bước --- Truy xuất RAM \& Cô lập biên):} Đặt sẵn các giá trị lính canh (sentinel) tại các ô nhớ kề bên (\code{dmem[0], dmem[1], dmem[2], dmem[62], dmem[63]}) để chứng minh \code{STR}/\code{LDR} tính đúng địa chỉ \code{Rn + imm12} và ánh xạ chuẩn \code{a[31:2]} mà không ghi tràn sang word lân cận; đồng thời phủ đủ biên đầu (\code{0x000}), biên cuối 64 word (\code{0x0FC}), ghi đè và đọc ngay sau ghi (RAW).
+  \item \textbf{\code{test\_branch} (5 IDs / 22 bước --- Luồng điều khiển \code{BEQ}):} Xác minh 5 kịch bản rẽ nhánh: (i) nhảy tiến (taken) dựa trên \code{(PC+8)+imm24<<2} bỏ qua đúng hai lệnh bẫy sentinel tại \code{0x08..0x0C}; (ii) không nhảy (not-taken) đi tuần tự \code{PC+4}; (iii) lệnh \code{S=0} xen giữa vẫn giữ cờ \code{Z=1} cho \code{BEQ}; (iv) \code{SUBS} mới ghi đè cờ cũ trước \code{BEQ}; và (v) vòng lặp \code{BEQ} nhảy lùi nhiều vòng rồi thoát an toàn khi bộ đếm chuyển âm.
+  \item \textbf{\code{test\_reset} (3 IDs / 8 bước --- Reset khởi động \& Reset giữa chừng):} Kiểm chứng cả startup reset (\code{t=0}) lẫn mid-run reset kích hoạt ngay khi CPU đạt \code{PC=0x0C, Flags=1000}. Qua kịch bản chạy lại từ \code{0x00} sau reset, suite chứng minh phần cứng xóa tức thì \code{PC} và \code{Flags} về \code{0} nhưng vẫn bảo toàn dữ liệu trong \code{RF} và \code{DMEM}.
+  \item \textbf{\code{test\_integration} (2 IDs / 50 bước --- Tích hợp liên hoàn 7 lệnh):} Gồm \code{INT\_01} (13 bước phối hợp liên tiếp đủ 7 loại lệnh có phụ thuộc dữ liệu RAW và rẽ nhánh taken/not-taken) và \code{INT\_02} (37 bước mô phỏng vòng lặp duyệt mảng 3 phần tử từ \code{DMEM[12..14]}, lọc/gộp bit bằng \code{AND}/\code{ORR}, cộng dồn bằng \code{ADD}, ghi \code{STR} và điều khiển vòng lặp bằng \code{SUBS}/\code{BEQ} tiến--lùi), xác nhận toàn bộ hệ thống phối hợp ổn định trên chương trình dài.
+\end{enumerate}
+
+% ==================== PHẦN IV ====================
+\clearpage
+\partbanner{PHẦN IV. Ý HIỂU RIÊNG CỦA BẢN THÂN \& ĐIỂM ĐẶC BIỆT CỦA HỆ THỐNG}
+\setcounter{section}{4}
+\setcounter{subsection}{0}
+
+\subsection{Góc nhìn cá nhân: Bản chất vận hành của hệ thống \& Triết lý kiểm chứng}
+Sau khi phân tích xuyên suốt từ phần cứng RTL tới kiến trúc kiểm chứng, góc nhìn cốt lõi nhất mà cá nhân tôi rút ra là: \textbf{toàn bộ CPU ARM Single-Cycle thực chất là một máy trạng thái hữu hạn (FSM) khổng lồ với 4 phần tử nhớ kiến trúc} --- gồm thanh ghi \code{PC}, thanh ghi cờ \code{Flags}, tập thanh ghi \code{regfile} và bộ nhớ dữ liệu \code{dmem}. Tất cả các khối còn lại (\code{imem} đọc lệnh, \code{decoder}, \code{condcheck}, \code{extend}, \code{alu}, các \code{mux2}) đều là mạch logic tổ hợp thuần túy đóng vai trò hàm tính trạng thái kế tiếp (\textit{next-state logic}). Nhờ góc nhìn này, toàn bộ độ phức tạp của 32 bit mã lệnh được quy giản về một chu trình khép kín rất tường minh: ổn định tổ hợp trong suốt chu kỳ và chốt trạng thái đồng loạt tại đúng một cạnh lên \code{clk}.
+
+Điểm thứ hai tạo nên giá trị riêng của kiến trúc ARM so với cách tiếp cận sơ khai ở nhiều hệ thống đơn giản khác là \textbf{sự tách rời giữa sinh cờ trạng thái và quyết định điều khiển có điều kiện}: thay vì buộc lệnh \code{BEQ} tự đọc hai thanh ghi và tích hợp riêng bộ so sánh bằng, ARM để các lệnh tính toán mang bit \code{S = 1} (như \code{SUBS}) cập nhật vào thanh ghi cờ \code{Flags}, còn \code{condcheck} chỉ đánh giá 4 bit cờ này cho mọi lệnh. Cơ chế này giúp datapath gọn nhẹ hơn hẳn mà vẫn mở đường tự nhiên cho thực thi có điều kiện (\textit{Conditional Execution}) ở cấp toàn tập lệnh.
+
+Về mặt kiểm chứng, bài học quan trọng nhất của bản thân là \textbf{``chạy ra waveform nhìn có vẻ đúng'' chưa bao giờ là đủ để kết luận phần cứng đúng}. Nếu chỉ dùng một test đơn lẻ hoặc kiểm tra một chiều, những lỗi tinh vi như: lệnh \code{ANDS} vô tình xóa cờ \code{C/V}, lệnh sai điều kiện vẫn ghi trộm vào thanh ghi khác, hay giá trị \code{X} lan truyền âm thầm qua phép so sánh \code{==} có thể bị bỏ sót hoàn toàn. Chỉ khi xây dựng mô hình tham chiếu độc lập kiểm tra đồng thời cả tín hiệu nội bộ trước cạnh clock lẫn toàn bộ mảng trạng thái sau cạnh clock, kết hợp so sánh 4-state \code{!==} và negative selftest, kết luận đúng đắn mới thực sự có cơ sở kỹ thuật.
+
+\subsection{Sáu đặc điểm vi kiến trúc nổi bật chỉ có ở hệ thống ARM Single-Cycle}
+\renewcommand{\arraystretch}{1.22}
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\bfseries}p{3.9cm} X X}
+  \toprule
+  Đặc điểm thiết kế & Cơ chế phần cứng thực tế trong RTL & Ý nghĩa kiến trúc \& Giá trị phân biệt \\
+  \midrule
+  1. Quy ước \code{R15 = PC + 8} \& tái sử dụng ALU cho nhánh &
+  \code{regfile} không cấp phát ô nhớ cho thanh ghi 15 (chỉ có \code{rf[14:0]}). Khi \code{ra1} hoặc \code{ra2} bằng \code{4'b1111}, cổng đọc trả thẳng \code{PCPlus8} từ hai bộ cộng nối tiếp \code{PC+4 $\rightarrow$ PC+8}. &
+  Bảo toàn di sản lịch sử pipeline 3 tầng của ARM ngay trên thiết kế Single-Cycle. Nhờ chọn \code{R15} qua \code{RA1} ở lệnh \code{BEQ}, CPU tính địa chỉ đích nhảy bằng chính \code{ALU} mà không cần thêm bộ cộng nhánh riêng. \\
+  \arrayrulecolor{RuleGray}\hline
+  2. Cập nhật cờ bất đối xứng qua \code{FlagW[1:0]} &
+  Thanh ghi cờ 4 bit được tách làm 2 flip-flop kích hoạt độc lập: \code{flagreg1} lưu \code{\{N, Z\}} theo \code{FlagWrite[1]}, còn \code{flagreg0} lưu \code{\{C, V\}} theo \code{FlagWrite[0]}. &
+  Lệnh số học \code{ADDS}/\code{SUBS} cập nhật đủ 4 cờ \code{NZCV}; trong khi lệnh logic \code{ANDS}/\code{ORRS} chỉ bật \code{FlagW[1]=1, FlagW[0]=0} nên cập nhật \code{N, Z} nhưng \textbf{bảo toàn nguyên vẹn \code{C, V}} của phép tính trước đó. \\ \hline
+  3. Quy ước Carry đảo ngược của phép trừ ARM &
+  \code{ALU} dùng chung một bộ cộng 33 bit: \code{sum = a + condinvb + ALUControl[0]}. Ở phép trừ (\code{ALUControl[0]=1}), biểu thức tương đương \code{a + \textasciitilde{}b + 1} và cờ \code{C = sum[32]}. &
+  Khác với trực giác ``mượn = 1'', trong ARM phép trừ có \textbf{\code{C = 1} nghĩa là KHÔNG mượn (\code{a $\ge$ b})} và \code{C = 0} nghĩa là có mượn. Đặc biệt, ca biên \code{0x80000000 - 1} kích hoạt đồng thời cả \code{V = 1} lẫn \code{C = 1} (\code{Flags = 0011}). \\ \hline
+  4. Cổng chặn toàn cục (Global Write Gating) bằng \code{CondEx} &
+  Trong \code{condlogic}, bốn tín hiệu thay đổi trạng thái là \code{PCS}, \code{RegW}, \code{MemW} và \code{FlagW[1:0]} đều đi qua cổng AND với \code{CondEx} trước khi xuất khỏi Controller. &
+  Khi điều kiện sai (ví dụ \code{BEQ} lúc \code{Z = 0}), toàn bộ tín hiệu ghi đều bị ép về \code{0}. Lệnh biến thành NOP an toàn tuyệt đối (không đổi \code{RF}, \code{DMEM}, \code{Flags}, \code{PC} tăng tuần tự \code{PC + 4}) dù ALU vẫn tính toán xong. \\ \hline
+  5. Đa hợp \code{RA2} \& bản chất \code{don't-care} ở lệnh \code{STR} &
+  Bình thường trường \code{Rd} là đích ghi, nhưng với \code{STR} dữ liệu cần ghi vào RAM lại nằm ở \code{Rd}. Vì vậy \code{RegSrc[1] = 1} chuyển đầu vào \code{RA2} từ \code{Instr[3:0]} sang \code{Instr[15:12]}; đồng thời \code{MemtoReg} là \code{x}. &
+  Giải quyết xung đột vị trí trường bit giữa DP và Store chỉ bằng một MUX 4-bit. Ngoài ra, \code{MemtoReg = x} và \code{ImmSrc = xx} ở DP Reg không gây lỗi thật vì các đường dữ liệu mang \code{X} đều bị chặn ở tầng MUX hoặc cổng \code{we = 0}. \\ \hline
+  6. Reset bất đồng bộ nhưng bảo toàn \code{RF} \& \code{DMEM} &
+  Tín hiệu \code{reset} chỉ nối tới \code{pcreg} và hai \code{flagreg} để đưa \code{PC = 0}, \code{Flags = 0000} tức thì; còn \code{regfile} và \code{dmem} hoàn toàn không có cổng reset phần cứng. &
+  Trên phần cứng FPGA thực tế, không reset mảng thanh ghi/RAM giúp tiết kiệm tài nguyên định tuyến và suy luận BRAM hiệu quả; tuy nhiên hệ quả là phần mềm hoặc môi trường testbench phải chủ động khởi tạo dữ liệu trước khi đọc. \\
+  \arrayrulecolor{black}\bottomrule
+\end{tabularx}
+\normalsize
+
+% ==================== PHẦN V ====================
+\vspace{20pt}
+\partbanner{PHẦN V. PHÂN TÍCH LỖI TIỀM ẨN, RỦI RO THIẾT KẾ \& HƯỚNG CẢI TIẾN}
+\setcounter{section}{5}
+\setcounter{subsection}{0}
+
+\subsection{Bảy lỗi tiềm ẩn và rủi ro trong thiết kế RTL chuẩn Chương 7 (\code{project/})}
+Mặc dù thiết kế trong \code{project/single\_cycle\_arm\_ch7.sv}, \code{imem.sv} và \code{dmem.sv} đã vượt qua toàn bộ 32 bài kiểm thử chuẩn cho 7 lệnh hợp lệ, phân tích sâu mã nguồn RTL ở cấp độ góc cạnh (corner cases) và xử lý ngoại lệ cho thấy \textbf{7 điểm yếu/lỗi tiềm ẩn} có thể gây sai lệch nghiêm trọng nếu hệ thống chạy các chuỗi lệnh mở rộng, mã máy lỗi hoặc triển khai ra ứng dụng thực tế:
+
+\renewcommand{\arraystretch}{1.15}
+\scriptsize
+\begin{tabularx}{\linewidth}{>{\bfseries}p{0.35cm} >{\bfseries}p{3.4cm} p{2.1cm} X p{3.5cm}}
+  \toprule
+  \# & Lỗi tiềm ẩn / Rủi ro & Vị trí RTL & Cơ chế gây lỗi thực tế & Mức độ \& Cách khắc phục \\
+  \midrule
+  1 & Ghi ngoài biên \code{rf[14:0]} khi \code{Rd = R15} & \code{regfile}\newline (dòng 194--197) & Mảng chỉ có 15 phần tử \code{rf[14:0]}, nhưng lệnh ghi chỉ kiểm tra \code{if (we3) rf[wa3] <= wd3;} mà \textbf{thiếu \code{wa3 != 4'b1111}}. Khi lệnh đặt \code{Rd = R15}, thao tác ghi trỏ ra ngoài biên \code{rf[15]}. & \badgerisk{Cao} Bổ sung chặn \code{we3 \&\& (wa3 != 4'b1111)}. \\
+  \arrayrulecolor{RuleGray}\hline
+  2 & Vượt biên 64 word \& bỏ qua lệch biên & \code{imem.sv} \& \code{dmem.sv} & Cả hai bộ nhớ chỉ có 64 word (\code{0x000--0x0FC}), đánh địa chỉ \code{RAM[a[31:2]]}. Khi \code{a $\ge$ 0x100}, đọc trả \code{X} và ghi mất âm thầm; nếu \code{a[1:0] $\ne$ 00}, phần cứng tự cắt 2 bit thấp không báo lỗi. & \badgerisk{Cao} Giới hạn chỉ số \code{a[7:2]} hoặc thêm cờ lỗi địa chỉ/căn chỉnh. \\ \hline
+  3 & Lan truyền \code{X} do \code{RF} \& \code{DMEM} không reset & \code{regfile} \& \code{dmem.sv} & Khi bật nguồn (\code{t = 0}), mảng \code{rf} và \code{dmem.RAM} mang giá trị \code{X}. Nếu lệnh đọc ô chưa khởi tạo, \code{X} đi thẳng qua \code{ALU $\rightarrow$ Flags $\rightarrow$ CondEx = X}, làm tê liệt toàn bộ cổng ghi. & \badgerisk{TB--Cao} Khởi tạo sạch trong driver/mã boot (\code{SUB R0,R15,R15}) hoặc reset \code{RF}. \\ \hline
+  4 & Giải mã thiếu bit trường gây sai âm thầm & \code{decoder} \& \code{extend} & Bỏ qua trường \code{rot [11:8]}, \code{shamt5/sh [11:4]}, nhóm bit \code{$\overline{\text{I}}$,P,U,B,W [25:21]} và bit \code{L [24]} của \code{BL}. Do đó lệnh dịch bit, \code{LDRB}, offset âm (\code{U=0}) hoặc \code{BL} bị thực thi sai thành \code{ADD/LDR/B} cơ bản không báo lỗi. & \badgerisk{Cao} Giải mã đủ bit phân biệt để hỗ trợ hoặc phát cờ \code{IllegalInstr}. \\ \hline
+  5 & Nhánh \code{default} phát tán \code{X} vào điều khiển & \code{decoder} \& \code{condcheck} & Khi gặp \code{Op = 2'b11}, \code{Funct[4:1]} ngoài 4 lệnh chuẩn, hoặc \code{Cond = 4'b1111}, RTL gán \code{controls = 10'bx}, \code{ALUControl = 2'bx} hay \code{CondEx = 1'bx}, gây nhiễm \code{X} thay vì giữ an toàn như NOP. & \badgerisk{Trung bình} Gán mặc định an toàn (\code{RegW=0, MemW=0, PCS=0}) ở nhánh \code{default}. \\ \hline
+  6 & Rủi ro che giấu lỗi của \code{casex} trong ALU & \code{alu}\newline (dòng 266--271) & \code{alu} dùng \code{casex (ALUControl[1:0])} với nhánh \code{2'b0?}. Do \code{casex} coi cả \code{X} lẫn \code{Z} là don't-care, nếu \code{ALUControl} bị lỗi \code{2'b0x}, ALU vẫn âm thầm tính phép cộng \code{sum} thay vì bộc lộ lỗi. & \badgerisk{Thấp--TB} Thay \code{casex} bằng \code{casez} hoặc tách rõ \code{2'b00, 2'b01}. \\ \hline
+  7 & Khoảng trống ISA \& giới hạn Critical Path & Kiến trúc tổng thể & Thiếu \code{NoWrite} (chưa có \code{CMP} thuần, phải dùng \code{SUBS} làm bẩn thanh ghi đích); chưa có cổng ghi \code{R14} cho lệnh \code{BL} và chu kỳ bị chặn cứng bởi độ trễ đường găng \code{LDR}. & \badgerisk{Kiến trúc} Thêm \code{NoWrite}, hỗ trợ \code{BL}, và nâng cấp lên Pipeline 5 tầng. \\
+  \arrayrulecolor{black}\bottomrule
+\end{tabularx}
+\normalsize
+
+\subsection{Góc nhìn đối chiếu: Bài học từ rủi ro ở các biến thể thiết kế rút gọn}
+Đối chiếu thiết kế chuẩn Chương 7 với các mô hình datapath rút gọn thường gặp ở bài tập nhóm (tự đặt opcode 4 bit \code{Instr[31:28]}, tách module rời rạc không có \code{PC}, \code{imem} và luồng rẽ nhánh \code{BEQ}), có thể rút ra ba bài học phòng ngừa lỗi cốt lõi:
+\begin{itemize}
+  \item \textbf{Không tùy tiện phá vỡ chuẩn mã hóa ISA:} Tự đổi opcode hoặc bỏ qua khối \code{PC}/\code{CondLogic} làm hệ thống mất khả năng chạy mã máy ARM thực tế và triệt tiêu bản chất thực thi có điều kiện.
+  \item \textbf{Khớp chặt độ rộng bit \& giá trị mặc định điều khiển:} Chỉ một sai lệch nhỏ như gán mặc định \code{ALUSrc = 1}, ghép sai độ rộng trường test (dịch nhầm opcode thành \code{0000}), hay chỉ tính cờ \code{Zero} ở một lệnh đơn lẻ (\code{SLT}) sẽ khiến datapath vận hành sai bản chất dù test rời vẫn chạy qua.
+  \item \textbf{Kiểm thử phải khép kín ở cấp toàn hệ thống:} Chỉ kiểm thử tích hợp theo chuỗi lệnh thực có phụ thuộc RAW, ghi/đọc đè RAM và rẽ nhánh mới xác nhận được CPU vận hành đúng.
+\end{itemize}
+
+\subsection{Hướng cải tiến đề xuất \& Kết luận}
+\begin{tcolorbox}[
+  colback=BlueBg,colframe=BlueBorder,borderline west={3pt}{0pt}{BlueAccent},
+  arc=4pt,boxrule=0.7pt,left=9pt,right=9pt,top=6pt,bottom=6pt,
+  before skip=4pt,after skip=6pt
+]
+  \textbf{\small\color{NavyPrimary} Đề xuất nâng cấp phần cứng (RTL) và môi trường kiểm chứng}
+  {\footnotesize\begin{itemize}
+    \item \textbf{Gia cố \& mở rộng RTL:} Bổ sung bảo vệ \code{wa3 != 4'b1111} trong \code{regfile}; thay \code{casex} bằng \code{case} tường minh trong \code{alu}; gán mặc định an toàn (\code{NOP} + cờ \code{IllegalInstr}); bổ sung \code{NoWrite} (hỗ trợ \code{CMP}), \textit{Barrel Shifter} và nâng cấp lên kiến trúc \textbf{ARM Pipelined 5 tầng} kèm \textit{Hazard Unit} để giải phóng nút thắt Critical Path của lệnh \code{LDR}.
+    \item \textbf{Nâng cấp Verify Framework:} Thêm \textit{Constrained-Random Instruction Generator} và \textit{SystemVerilog Assertions (SVA)} giám sát bất biến giao thức liên tục trên mỗi cạnh clock.
+  \end{itemize}}
+\end{tcolorbox}
+
+\textbf{Kết luận:} Đồ án đã hệ thống hóa sự liên thông giữa lý thuyết mạch số (Chương 5), tập lệnh ARM (Chương 6) và vi kiến trúc Single-Cycle (Chương 7); làm sáng tỏ các cơ chế đặc trưng (\code{R15 = PC + 8}, cập nhật cờ \code{FlagW[1:0]}, Carry phép trừ, gating \code{CondEx}); đồng thời kiểm chứng chặt chẽ qua môi trường 5 lớp độc lập đạt \textbf{32/32 Test IDs PASS (124 bước, 18,308 checks 4-state, 0 Errors/Warnings, 7/7 tập lệnh)} và chỉ rõ 7 rủi ro tiềm ẩn làm nền tảng cải tiến.
+
+\end{document}

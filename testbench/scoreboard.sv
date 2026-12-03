@@ -86,7 +86,7 @@ task check_checkpoint(input integer which);
     string filename;
     integer k;
 begin
-    filename={"tests/checkpoints/",id_name[which],".hex"};
+    filename={"testbench/tests/checkpoints/",id_name[which],".hex"};
     require_file(filename);
     for(k=0;k<81;k=k+1) checkpoint[k]='x;
     $readmemh(filename,checkpoint);

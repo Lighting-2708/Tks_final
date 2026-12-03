@@ -3,7 +3,7 @@ task load_fixture;
     integer k;
 begin
     clk=0;reset=0;epoch=0;ref_pc=0;ref_flags=0;
-    directory={"tests/",suite_name,"/"};
+    directory={"testbench/tests/",suite_name,"/"};
     require_file({directory,"imem.hex"});
     require_file({directory,"rf.hex"});
     require_file({directory,"dmem.hex"});
